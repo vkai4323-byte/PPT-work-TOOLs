@@ -5,6 +5,7 @@ from providers import file_hash,inspect_binding
 
 # Generic wrapper only. Endpoints and authentication stay in the customer's package.
 ADAPTER='''import importlib.util,sys
+from copy import deepcopy
 from pathlib import Path
 class MonetTransport:
  def __init__(self,package):
@@ -26,7 +27,12 @@ class MonetTransport:
   return response.get('data',{}).get('task_id')
  def status(self,task):
   response=self.client.request_json(self.config,*self.auth(),self.config['documented_paths']['status'],parameters={'sub_app_name':self.config['sub_app_name'],'task_id':task})
-  return response['data']
+  data=deepcopy(response['data'])
+  returned=data.get('task_id')
+  if returned==task:return data
+  if returned!=task+':0':raise ValueError('provider_task_identity_conflict')
+  data['provider_child_task_id']=returned;data['task_id']=task
+  return data
  def download(self,image):
   data,_=self.client.request(self.config,*self.auth(),'/'+image)
   return data
@@ -47,7 +53,8 @@ def setup(package,runtime):
     if target.exists():
         existing=json.loads(target.read_text(encoding='utf-8'));report=inspect_binding(existing)
         if Path(existing['package_directory']).resolve()!=package:raise ValueError('existing_binding_retained_inspect_before_update')
-        return dict(report,binding_reused=True)
+        matches=Path(existing['adapter_file']).read_text(encoding='utf-8')==ADAPTER
+        return dict(report,binding_reused=True,current_template_matches=matches,next='reuse_existing_binding' if matches else 'codex_compare_custom_adapter_preserve_working_changes')
     if adapter.exists() and adapter.read_text(encoding='utf-8')!=ADAPTER:raise ValueError('existing_adapter_retained_inspect_before_update')
     adapter.parent.mkdir(parents=True,exist_ok=True)
     if not adapter.exists():

@@ -1,6 +1,7 @@
 """Initialize a local Xingtu session through observed WebBridge capture."""
 import argparse,importlib.util,json,time
 from pathlib import Path
+from urllib.parse import urlsplit
 from creator_capture import Bridge,BridgeError
 
 def load_module(name,path):
@@ -18,6 +19,25 @@ def search_ref(snapshot):
     if len(refs)!=1:raise BridgeError('search_button_ambiguous')
     return refs.pop()
 
+def customer_entry_ref(snapshot):
+    refs=set()
+    def walk(node):
+        if isinstance(node,dict):
+            if node.get('name')=='客户' and node.get('role') in ('button','link') and node.get('ref'):refs.add(node['ref'])
+            for child in node.values():walk(child)
+        elif isinstance(node,list):
+            for child in node:walk(child)
+    walk(snapshot)
+    if len(refs)!=1:raise BridgeError('xingtu_customer_entry_ambiguous','engineering_pending')
+    return refs.pop()
+
+ENTRY_SCRIPT="""(()=>JSON.stringify({url:location.href,
+ready:[...document.querySelectorAll('input')].some(e=>e.getBoundingClientRect().width>0&&/达人昵称/.test(e.placeholder||'')),
+search_placeholder:[...document.querySelectorAll('input')].find(e=>e.getBoundingClientRect().width>0&&/达人昵称/.test(e.placeholder||''))?.placeholder,
+login:[...document.querySelectorAll('a,button')].some(e=>e.getBoundingClientRect().width>0&&/^(登录|立即登录)$/.test((e.textContent||'').trim())),
+customer_entry:[...document.querySelectorAll('a,button')].some(e=>e.getBoundingClientRect().width>0&&(e.textContent||'').trim()==='客户'),
+login_path:/login|passport|sso/.test(location.pathname)}))()"""
+
 def initialize(job,direct,importer,bridge):
     if direct.SESSION_PATH.exists():
         try:
@@ -27,18 +47,26 @@ def initialize(job,direct,importer,bridge):
         except Exception:pass
     market='https://www.xingtu.cn/ad/creator/index'
     bridge.call('navigate',{'url':market,'newTab':True,'group_title':'星图首次启用'})
-    page={}
+    page={};customer_clicked=False
     for _ in range(15):
-        page=bridge.evaluate("(()=>JSON.stringify({ready:[...document.querySelectorAll('input')].some(e=>e.getBoundingClientRect().width>0&&/达人昵称/.test(e.placeholder||'')),login:[...document.querySelectorAll('a,button')].some(e=>e.getBoundingClientRect().width>0&&/^(登录|立即登录)$/.test((e.textContent||'').trim())),login_path:/login|passport|sso/.test(location.pathname)}))()")
-        if page.get('ready') or page.get('login') or page.get('login_path'):break
+        page=bridge.evaluate(ENTRY_SCRIPT)
+        if page.get('url'):
+            destination=urlsplit(page['url'])
+            if destination.scheme!='https' or destination.hostname not in ('www.xingtu.cn','xingtu.cn','sso.oceanengine.com'):
+                return {'state':'engineering_pending','reason':'unexpected_xingtu_destination'}
+        if page.get('ready'):break
+        if page.get('customer_entry') and not customer_clicked:
+            bridge.call('click',{'selector':customer_entry_ref(bridge.call('snapshot'))});customer_clicked=True
+        elif page.get('login_path') or (page.get('login') and not page.get('customer_entry')):break
         time.sleep(.8)
     if not page.get('ready'):
         if page.get('login') or page.get('login_path'):
-            return {'state':'customer_action_required','reason':'xingtu_login_required','url':market,'action':'请在已打开的星图官方页面完成登录或扫码，然后由Codex重新执行本初始化命令。'}
-        return {'state':'technical_failed','reason':'creator_market_not_ready'}
+            return {'state':'customer_action_required','reason':'xingtu_login_required','url':page.get('url',market),'action':'请在已打开的星图官方页面完成登录或扫码，然后由Codex重新执行本初始化命令。'}
+        return {'state':'engineering_pending','reason':'creator_market_entry_not_ready','customer_entry_clicked':customer_clicked}
     bridge.call('network',{'cmd':'start'})
     try:
-        bridge.call('fill',{'selector':'input[placeholder="输入达人昵称、抖音号或星图ID"]','value':job.get('probe_keyword','游戏')})
+        placeholder=page.get('search_placeholder','输入达人昵称、抖音号或星图ID')
+        bridge.call('fill',{'selector':'input[placeholder='+json.dumps(placeholder,ensure_ascii=False)+']','value':job.get('probe_keyword','游戏')})
         bridge.call('click',{'selector':search_ref(bridge.call('snapshot'))})
         requests=[]
         for _ in range(15):
@@ -72,7 +100,7 @@ def main():
     if a.isolated_session_dir:
         direct.SESSION_DIR=a.isolated_session_dir.resolve();direct.SESSION_PATH=direct.SESSION_DIR/'session.dpapi'
     checkpoint=Path(job['checkpoint_file']).resolve();checkpoint.parent.mkdir(parents=True,exist_ok=True)
-    try:result=initialize(job,direct,importer,Bridge(job['session'],job.get('bridge_address'),job.get('bridge_binary')))
+    try:result=initialize(job,direct,importer,Bridge(job['session'],job.get('bridge_address'),job.get('bridge_binary'),job.get('attached_tab_id'),job.get('viewport_mode'),job.get('host_browser_permission','unknown')))
     except BridgeError as error:result={'state':error.state,'reason':error.code}
     except RuntimeError as error:
         result={'state':'customer_action_required','reason':'xingtu_login_expired'} if str(error).startswith('auth_required:') else {'state':'technical_failed','reason':'initialization_runtime_failed'}

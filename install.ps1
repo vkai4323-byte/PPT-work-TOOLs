@@ -23,33 +23,8 @@ foreach ($name in @('src','tools','skills','docs','modules')) {
 foreach ($name in @('package.json','package-lock.json','PROVENANCE.json','README.md','验收说明.md')) {
   if ((Join-Path $sourceRoot $name) -ne (Join-Path $runtimeRoot $name)) { Copy-Item -LiteralPath (Join-Path $sourceRoot $name) -Destination (Join-Path $runtimeRoot $name) -Force }
 }
-$nodeCommand = Get-Command node -ErrorAction SilentlyContinue
-$nodePath = if ($nodeCommand) { $nodeCommand.Source } else { $null }
-$goodNode = $false
-if ($nodePath) {
-  $nodeVersionText = & $nodePath --version
-  if ($LASTEXITCODE -eq 0 -and $nodeVersionText -match '^v(\d+)\.(\d+)\.') {
-    $goodNode = ([int]$Matches[1] -gt 22 -or ([int]$Matches[1] -eq 22 -and [int]$Matches[2] -ge 12))
-  }
-}
-if (-not $goodNode) {
-  $nodeVersion = '24.14.0'
-  $nodeDir = Join-Path $InstallRoot ('node-v' + $nodeVersion + '-win-x64')
-  $nodePath = Join-Path $nodeDir 'node.exe'
-  if (-not (Test-Path -LiteralPath $nodePath)) {
-    $archiveName = 'node-v' + $nodeVersion + '-win-x64.zip'
-    $archivePath = Join-Path $InstallRoot $archiveName
-    $baseUrl = 'https://nodejs.org/dist/v' + $nodeVersion
-    Write-Host '[1/5] Downloading pinned Node runtime...'
-    Invoke-WebRequest -Uri ($baseUrl + '/' + $archiveName) -OutFile $archivePath -UseBasicParsing
-    $sums = (Invoke-WebRequest -Uri ($baseUrl + '/SHASUMS256.txt') -UseBasicParsing).Content
-    $line = ($sums -split "`n") | Where-Object { $_.Trim().EndsWith('  ' + $archiveName) }
-    if (-not $line) { throw 'Node archive checksum entry missing.' }
-    $expected = ($line.Trim() -split '\s+')[0]
-    if ((Get-FileHash -LiteralPath $archivePath -Algorithm SHA256).Hash.ToLowerInvariant() -ne $expected.ToLowerInvariant()) { throw 'Node checksum mismatch.' }
-    Expand-Archive -LiteralPath $archivePath -DestinationPath $InstallRoot -Force
-  }
-}
+Write-Host '[1/5] Selecting the validated Node runtime...'
+$nodePath=& (Join-Path $runtimeRoot 'tools/ensure-node.ps1') -RuntimeRoot $runtimeRoot
 $npmCli = Join-Path (Split-Path $nodePath) 'node_modules\npm\bin\npm-cli.js'
 if (-not (Test-Path -LiteralPath $npmCli)) { throw 'npm runtime is missing beside node.exe. Install a complete Node.js 22.12+ distribution.' }
 $previousPath = $env:PATH
@@ -63,8 +38,12 @@ try {
     & $nodePath $npmCli ci --omit=dev --no-fund
     if ($LASTEXITCODE -ne 0) { throw 'npm ci failed.' }
     Write-Host '[3/5] Installing Chromium...'
-    & $nodePath (Join-Path $runtimeRoot 'node_modules\playwright\cli.js') install chromium
-    if ($LASTEXITCODE -ne 0) { throw 'Chromium installation failed.' }
+    $browserReportFile=Join-Path $runtimeRoot 'browser-install-state.json'
+    & $nodePath (Join-Path $runtimeRoot 'tools/install-chromium.mjs') --runtime-root $runtimeRoot --cache $browserRoot --report $browserReportFile
+    if ($LASTEXITCODE -ne 0) { throw 'Chromium installation failed or timed out. Codex must inspect browser-install-state.json and its log; incomplete/shared caches were retained.' }
+    $browserState=Get-Content -LiteralPath $browserReportFile -Raw -Encoding UTF8 | ConvertFrom-Json
+    $browserRoot=$browserState.browser_cache
+    $env:PLAYWRIGHT_BROWSERS_PATH=$browserRoot
     Write-Host '[4/5] Checking native PPTX export and error detection...'
     & $nodePath (Join-Path $runtimeRoot 'tools\smoke.mjs')
     if ($LASTEXITCODE -ne 0) { throw 'PPT smoke test failed; Codex configuration was not changed.' }

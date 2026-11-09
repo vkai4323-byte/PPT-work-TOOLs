@@ -26,6 +26,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\install.ps1
 
 系统缺少全局 node 时，安装器使用独立 Node。后续 CLI 请用安装后的技能 scripts/run.ps1，或读取 runtime.json 的 node 绝对路径，不必另外安装 Node 到 PATH。
 
+Node选择以固定24.14.0及哈希核验为准，不再仅按“>=22.12”复用更新主版本；原系统版本保留。下载/解压失败时检查browser-install-state.json、对应日志与保留的attempt/stage目录；不要按进程名结束Node、Chrome或共享daemon。新安装只终止本次创建的超时进程，成功后报告真实浏览器缓存路径。OfficeCLI版本核验只读固定文件哈希，不执行--version，以避免刷新其他技能的副作用。
+
 ## 3. 验证并启用
 
 默认安装后执行：

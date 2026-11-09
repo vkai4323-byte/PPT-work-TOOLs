@@ -19,6 +19,7 @@ export async function placementPlan({targetPath,plan,expectedSourceHash}){
   try{
     const file=safePath(root,'notes/placement-plan.json');
     if(plan){
+      if(typeof expectedSourceHash!=='string'||!expectedSourceHash)throw new Error('写入布图计划必须提供 expectedSourceHash；请先读取当前计划取得 sourceHash。');
       if(expectedSourceHash!==sourceHash)throw new Error('布图计划基于旧版本，请重新读取。');
       if(!Array.isArray(plan.assets)||!Array.isArray(plan.placements))throw new Error('计划需要 assets 和 placements。');
       const ids=new Set(),assets=plan.assets.map(a=>{

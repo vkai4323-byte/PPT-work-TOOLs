@@ -49,36 +49,12 @@
       "sha256": "28a911834c0b3f85649764e27ad85387f7ceb4cf89f2104df095d8de2133352f"
     },
     {
-      "path": "skills/workbench-bilibili/scripts/bilibili_batch.py",
-      "sha256": "3a3bbce0bd0763390176d0f1d497fef78afe599b0e462fcb4ed87d8c99732aa9"
-    },
-    {
       "path": "skills/workbench-bilibili/SKILL.md",
       "sha256": "1bc5ab1f1840f34cf803de945f2330b233759e20626fe8f7fb1c47d04a7852a7"
     },
     {
       "path": "skills/douyin-xingtu/scripts/xingtu_import_capture.py",
       "sha256": "be86c645e6e3c9c1dfe1dd4042dea6fd370aef227a5f885569ef3c47103f40ea"
-    },
-    {
-      "path": "scripts/creator_capture.py",
-      "sha256": "028c03359339bf04a2d749df6f60ca393a2597e4040038e376d9869a00f7746e"
-    },
-    {
-      "path": "scripts/creator_crop.py",
-      "sha256": "3fadb36cd0b54a1b76cbb75f33624da0a3f1d0597fa3a8444f39eb3a15768df9"
-    },
-    {
-      "path": "scripts/xingtu_initialize.py",
-      "sha256": "11a18b74e59521fafd1575c06c39e2be89bff8121875124614ccabb7347fd1b5"
-    },
-    {
-      "path": "scripts/browser_preflight.py",
-      "sha256": "f2beb9c8fa31da7055402d4351d6b9d40210f3011cfbf9e0cf83606c85840df9"
-    },
-    {
-      "path": "requirements.txt",
-      "sha256": "cd873cf28e0534528a930865907c0e374c4bf2eb1becd00d98b2230be65cad71"
     },
     {
       "path": "skills/kimi-webbridge/SKILL.md",
@@ -119,6 +95,34 @@
     {
       "path": "dependency-origins.json",
       "sha256": "2f3a43fed16385474f0cb2b88a34b15ab3ef68af4b3dafe861e75a1258b4fd15"
+    },
+    {
+      "path": "scripts/creator_capture.py",
+      "sha256": "0720955dba2dfb8f6f7a3beb0ef637cc9882df1dd4d1fffa5b6a0c2391ca91d6"
+    },
+    {
+      "path": "scripts/creator_crop.py",
+      "sha256": "3fadb36cd0b54a1b76cbb75f33624da0a3f1d0597fa3a8444f39eb3a15768df9"
+    },
+    {
+      "path": "scripts/xingtu_initialize.py",
+      "sha256": "edd44fe60158ac3cfa50cc8914b711d7d54db822f6afdc73874ed252c72328bf"
+    },
+    {
+      "path": "scripts/browser_preflight.py",
+      "sha256": "56df5fe8b17d57ee29e266e410f8103646637a487848c6381568b3ba505dcac1"
+    },
+    {
+      "path": "scripts/browser_access_diagnose.py",
+      "sha256": "05f3d47d17f9e77f2941ad6c0afd38612a1dd88bc9f0070bfc92c1a5485239b3"
+    },
+    {
+      "path": "skills/workbench-bilibili/scripts/bilibili_batch.py",
+      "sha256": "3cf64ec5f846fc1733f72e259b717a31f57cf6ee2b2847567a85ac83d3566401"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "687672fb0f7c489e2fcbe628e1e4e1010d488351e0b5aae52e49369a4f948d87"
     }
   ]
 }

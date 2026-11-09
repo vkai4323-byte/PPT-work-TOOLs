@@ -16,8 +16,8 @@
   },
   {
     "path": "src/mcp.mjs",
-    "bytes": 11274,
-    "sha256": "de59b604dae96eff8c71c75ba42c699fde01f5649fc54fdfa03f413f8cb5222a"
+    "bytes": 11378,
+    "sha256": "c302ee9035f5ef8a74e9efe1c9f0cbff03a5ce479c6ce0f8055c00070edb4f17"
   },
   {
     "path": "src/native-pptx.mjs",
@@ -26,8 +26,8 @@
   },
   {
     "path": "src/placement-plan.mjs",
-    "bytes": 3910,
-    "sha256": "30bc4dabf59243ebe3b0ab16041e7c38583cee37b934101ea734b5e2600676aa"
+    "bytes": 4094,
+    "sha256": "912bf61dd232e7e4f3a767d8410ee5b303e31a5511c6dc66f8a77905525257e4"
   },
   {
     "path": "src/placement-progress.mjs",
@@ -51,13 +51,13 @@
   },
   {
     "path": "tools/bootstrap-lock.json",
-    "bytes": 898,
-    "sha256": "d97a7289f4a2876e62146f5363b9cd6147f16806be4097735a7dbdaf9c7ca53c"
+    "bytes": 1249,
+    "sha256": "456b688bcff077edbf08f263d2b148985c6f459dec43fe5c8173f0c11a443fbd"
   },
   {
     "path": "tools/bootstrap-runtime.ps1",
-    "bytes": 2551,
-    "sha256": "39ffdd417a343ffff9f028a72107e49cc9893f1821b69d205dec41c7120ef50e"
+    "bytes": 3236,
+    "sha256": "c476a26313d01f3504152f00debfef6dddc915a87dfbef0465109f2f512b249c"
   },
   {
     "path": "tools/configure.mjs",
@@ -70,6 +70,16 @@
     "sha256": "ed26cf8d2597cbda5804b5bed0844381fa424e7afdc4e0e44b3a1b3ca72e597b"
   },
   {
+    "path": "tools/ensure-node.ps1",
+    "bytes": 970,
+    "sha256": "0682dbf29f28cf5a778a4025a8d303de2d2e15eea5fd28590cd62379463cc710"
+  },
+  {
+    "path": "tools/expand-archive-bounded.ps1",
+    "bytes": 1156,
+    "sha256": "56ae8fb0b244c36b75e98a9362903b4a79eddce19411866a817adcb0745b65ae"
+  },
+  {
     "path": "tools/extract-engine.mjs",
     "bytes": 4901,
     "sha256": "7786cdc7ac25f21887de39cd8d0dd57274ba9447a2b06f6194065126c51be343"
@@ -78,6 +88,11 @@
     "path": "tools/install-browser.ps1",
     "bytes": 1940,
     "sha256": "4ab49f1291a64c67631f0441beb13ae649283681f6b328a5331882549d10eeaf"
+  },
+  {
+    "path": "tools/install-chromium.mjs",
+    "bytes": 6478,
+    "sha256": "09f87d919198d7dfb1c08ada428841236beed3f8046cc1614a2ce132c716174d"
   },
   {
     "path": "tools/install-workflow.ps1",
@@ -101,8 +116,8 @@
   },
   {
     "path": "tools/verify-generation.ps1",
-    "bytes": 902,
-    "sha256": "cb72ad70d6f4b20f9562ae3211ac6a91e091900f836f5bc3cb2d98c2d085ae9d"
+    "bytes": 977,
+    "sha256": "7d893b7836dd612c3c3a1bfb46d0525d93604304ce97bd4a4c63a58fc85ed437"
   },
   {
     "path": "tools/verify-registration.mjs",
@@ -111,13 +126,13 @@
   },
   {
     "path": "tools/verify-workflow.ps1",
-    "bytes": 2131,
-    "sha256": "b1141c20c73627d2973e6d69a8289f95f7aef88ad6b0352eb0b799b910ca5d61"
+    "bytes": 2409,
+    "sha256": "26168a768acc6ea1a5fc822ca3e0a65005b829e5e86443ee0a2c88ae66c4097e"
   },
   {
     "path": "tools/workflow_doctor.py",
-    "bytes": 2367,
-    "sha256": "b14e66ef0a18031ec9ea20bbc5c053f0caf7b0a6d1f571f98836a03c3a04a919"
+    "bytes": 2676,
+    "sha256": "10260388c50315850ead970b1bd27202e0a515c0b80c2128a53837249fa4440b"
   },
   {
     "path": "skills/ppt-workbench/SKILL.md",
@@ -176,13 +191,13 @@
   },
   {
     "path": "skills/workbench-creators/SKILL.md",
-    "bytes": 5691,
-    "sha256": "e943be7d3f4770c118de6fffe10578f9614050af7f6245f00fd1c252f9f2ad05"
+    "bytes": 8135,
+    "sha256": "2e188dc9c377b215a478c3c7a10d30efab0cd5898fd22549a0738f91b7d19264"
   },
   {
     "path": "skills/workbench-creators/references/cover-generation.md",
-    "bytes": 4476,
-    "sha256": "81d057034762fe2a07f2c624698789cdbcb6f3e931aed688f47e0258fed7ff38"
+    "bytes": 5078,
+    "sha256": "54fedba851b5b501e9ff236d6f356ab3020bbb00736b41eaa226efe37833dc28"
   },
   {
     "path": "skills/workbench-creators/references/generation-rules.md",
@@ -201,8 +216,8 @@
   },
   {
     "path": "modules/creator-workflow/manifest.json",
-    "bytes": 4802,
-    "sha256": "606d794de5c8e8d68f46d4d448f9ad00aaee1821c503bd73e59d02cda760b703"
+    "bytes": 5077,
+    "sha256": "180e134707afde1343ba1c474940eefe3a4db33b75010c364e22bca1a59cd707"
   },
   {
     "path": "modules/creator-workflow/requirements-pypi-win-py313.lock",
@@ -211,18 +226,23 @@
   },
   {
     "path": "modules/creator-workflow/requirements.txt",
-    "bytes": 57,
-    "sha256": "cd873cf28e0534528a930865907c0e374c4bf2eb1becd00d98b2230be65cad71"
+    "bytes": 60,
+    "sha256": "687672fb0f7c489e2fcbe628e1e4e1010d488351e0b5aae52e49369a4f948d87"
+  },
+  {
+    "path": "modules/creator-workflow/scripts/browser_access_diagnose.py",
+    "bytes": 6213,
+    "sha256": "05f3d47d17f9e77f2941ad6c0afd38612a1dd88bc9f0070bfc92c1a5485239b3"
   },
   {
     "path": "modules/creator-workflow/scripts/browser_preflight.py",
-    "bytes": 1821,
-    "sha256": "f2beb9c8fa31da7055402d4351d6b9d40210f3011cfbf9e0cf83606c85840df9"
+    "bytes": 3079,
+    "sha256": "56df5fe8b17d57ee29e266e410f8103646637a487848c6381568b3ba505dcac1"
   },
   {
     "path": "modules/creator-workflow/scripts/creator_capture.py",
-    "bytes": 8661,
-    "sha256": "028c03359339bf04a2d749df6f60ca393a2597e4040038e376d9869a00f7746e"
+    "bytes": 17548,
+    "sha256": "0720955dba2dfb8f6f7a3beb0ef637cc9882df1dd4d1fffa5b6a0c2391ca91d6"
   },
   {
     "path": "modules/creator-workflow/scripts/creator_crop.py",
@@ -231,8 +251,8 @@
   },
   {
     "path": "modules/creator-workflow/scripts/xingtu_initialize.py",
-    "bytes": 5640,
-    "sha256": "11a18b74e59521fafd1575c06c39e2be89bff8121875124614ccabb7347fd1b5"
+    "bytes": 7329,
+    "sha256": "edd44fe60158ac3cfa50cc8914b711d7d54db822f6afdc73874ed252c72328bf"
   },
   {
     "path": "modules/creator-workflow/skills/douyin-xingtu/SKILL.md",
@@ -336,8 +356,8 @@
   },
   {
     "path": "modules/creator-workflow/skills/workbench-bilibili/scripts/bilibili_batch.py",
-    "bytes": 25406,
-    "sha256": "3a3bbce0bd0763390176d0f1d497fef78afe599b0e462fcb4ed87d8c99732aa9"
+    "bytes": 25489,
+    "sha256": "3cf64ec5f846fc1733f72e259b717a31f57cf6ee2b2847567a85ac83d3566401"
   },
   {
     "path": "modules/generation/README.md",
@@ -355,6 +375,21 @@
     "sha256": "172ef6248af3d9b8696399111d409791a3dc730841e52c5050b6a47d701c6a09"
   },
   {
+    "path": "modules/generation/reference-provider.example.json",
+    "bytes": 271,
+    "sha256": "09e9bb220dc79208f81cad9ee737fa6cce020fd04dde8ba5e2943c42e5c02794"
+  },
+  {
+    "path": "modules/generation/reference_inputs.py",
+    "bytes": 7671,
+    "sha256": "a394ac65656c94995219e20e143ace4a1799306e6dc4fdbdd8f60874e9b39e8f"
+  },
+  {
+    "path": "modules/generation/reference_run.py",
+    "bytes": 11496,
+    "sha256": "ccc6924eecafc04a5a21e77806f403031cffec5844f4fc0578cb290e171af07b"
+  },
+  {
     "path": "modules/generation/resume.py",
     "bytes": 386,
     "sha256": "5d66cf22cc0205ec0918d53036e1ce73d23c08784b3a76cb2fac202b61cf9e52"
@@ -366,8 +401,8 @@
   },
   {
     "path": "modules/generation/setup_provider.py",
-    "bytes": 4121,
-    "sha256": "827c48465cda092fee74a439da4d1f5d4d4cd0e29aa48edae5671051ef744134"
+    "bytes": 4591,
+    "sha256": "513ae09fd98634443276a50f3719f617abe2aebfaf593cda531f60d045699735"
   },
   {
     "path": "modules/generation/slot_jobs.py",
@@ -420,6 +455,16 @@
     "sha256": "6dc41a19d1030d5a983fd6587c6216d43e39cce234c9c4f9bf7ae674c5710168"
   },
   {
+    "path": "docs/BROWSER_ACCESS_RECOVERY.md",
+    "bytes": 5598,
+    "sha256": "c06242ec38a0f7c4a774d76944aea4229d8e30916b836889dbc60c6ca72aebb8"
+  },
+  {
+    "path": "docs/BROWSER_CORE_ACCEPTANCE.md",
+    "bytes": 3370,
+    "sha256": "22f35c98a809e5057f9d711dfebd96a06a268341dd7c2b140c52066870b2727b"
+  },
+  {
     "path": "docs/CUSTOMER_ACCEPTANCE.md",
     "bytes": 6831,
     "sha256": "674dd23121e91c07ee4d30975e2b36d68b670d3987cd7144e7d18c3ff5bad5ef"
@@ -431,18 +476,28 @@
   },
   {
     "path": "docs/DEPENDENCY_DELIVERY.md",
-    "bytes": 1589,
-    "sha256": "5aa094a72420d1185acfa0f4e9916b7b2d1a162d50ff3c3e7cf3109f6aebb88b"
+    "bytes": 2210,
+    "sha256": "a6bbb25aa3767c1cee59e550efad6a3cd53a0dbb0a61169c6dcdb8ed9dd06154"
   },
   {
     "path": "docs/INSTALL_FOR_CODEX.md",
-    "bytes": 6361,
-    "sha256": "d5376c42bf5f3649f67907659e25d5d13dbd0955fe617f77dd51cda90e47ac40"
+    "bytes": 6848,
+    "sha256": "09cf4a00c98e16d37c9b0fca9ed6192f4083765ebf9fe1db4c8248d61e4b1bea"
   },
   {
     "path": "docs/ONBOARDING_FOR_CODEX.md",
-    "bytes": 3142,
-    "sha256": "cab13bd06c44d0bf7b74651d0c02e2e023a8f8a58d1a95708c294efa037e0789"
+    "bytes": 4728,
+    "sha256": "348e404fb643e0f161babab664c5175c7c2ba443f73e8457ad266297415a1625"
+  },
+  {
+    "path": "docs/SINGLE_REFERENCE.md",
+    "bytes": 3590,
+    "sha256": "678cd00604d46d7708b0fa1fc93475780ad0e07f3195dd78954d8ec588a1e581"
+  },
+  {
+    "path": "docs/TEAM_PILOT.md",
+    "bytes": 2751,
+    "sha256": "3f3666b64ffb1095395469223cf44587a6291ddc775368c7000aafa40c1e12de"
   },
   {
     "path": "docs/USAGE.md",
@@ -466,8 +521,8 @@
   },
   {
     "path": "docs/VERSION-0.4.0-dev.md",
-    "bytes": 2760,
-    "sha256": "8ed536640a40f96666d6d692feb1443c68a29330a6986ea54a337bb1c21991cc"
+    "bytes": 2371,
+    "sha256": "d0c41035bef9efbed152b39ef9b3e4c9aff22ca5f83575bf085e8c298f4ae3be"
   },
   {
     "path": "docs/WORKFLOW-INTEGRATION.md",
@@ -486,8 +541,8 @@
   },
   {
     "path": "AGENTS.md",
-    "bytes": 2346,
-    "sha256": "512c7de43447bdfc4e8a1f9ce06b058971f133784392cad229866799d088577e"
+    "bytes": 2687,
+    "sha256": "4049e165c17b7f4ee98ac20d3c6f1a2e7464646e7d732008bafcc7394a6ce4ae"
   },
   {
     "path": ".gitignore",
@@ -516,8 +571,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 12912,
-    "sha256": "0167d1e0f87fc1171cd5f720f3d729a1b48d04c695a877296e0697284dd4e080"
+    "bytes": 12859,
+    "sha256": "35044fbb055098723f9b254c31f778842f3bb72664a60a32d898961ee85c2556"
   },
   {
     "path": "验收说明.md",
@@ -526,8 +581,8 @@
   },
   {
     "path": "install.ps1",
-    "bytes": 6848,
-    "sha256": "839b887a93f7e0cc67c6e077679c7a3148ec7370fcc480de8bb565ff610fff3a"
+    "bytes": 5941,
+    "sha256": "00cc14d446c6dd9a65693ad5b2d23c5a1f8a90983734ddf4d11af93706b123c0"
   },
   {
     "path": "install.cmd",
@@ -550,6 +605,11 @@
     "sha256": "bc90e079f59898f9e0a641fa8df94c6285c7ac33663f140789a8874026778c98"
   },
   {
+    "path": "tests/installer-recovery.test.mjs",
+    "bytes": 1788,
+    "sha256": "427d848e923037ed41f5639332d5388987019ba270aaa392d87b63d299c385cd"
+  },
+  {
     "path": "tests/integration.test.mjs",
     "bytes": 7186,
     "sha256": "58902d0dbd69c716468e57f2a2d4dc0fd14e02c7aefc8742d8a86f33c3009b3e"
@@ -566,12 +626,17 @@
   },
   {
     "path": "tests/placement-progress.test.mjs",
-    "bytes": 2013,
-    "sha256": "5007dc85bf4356f0aa03b762a3bf1b1cd38afdafdc8711644723741ffb41285e"
+    "bytes": 2938,
+    "sha256": "d0de6512798c703d152cdce68c631aa30abc268fa563bc22608e90f40d768252"
   },
   {
     "path": "tests/project-state.test.mjs",
     "bytes": 8574,
     "sha256": "3f049e0dc04791a4ae6dd3353162f36226a04b99b94b200b0966f2369dd6db17"
+  },
+  {
+    "path": "tests/reference-inputs.test.mjs",
+    "bytes": 11493,
+    "sha256": "cf31f16f5715c4acc9347f9b519d87075b9cb2933613e70a47d4766d2ffeec2b"
   }
 ]

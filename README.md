@@ -4,7 +4,7 @@
 
 0.4.0-dev 为完整工作流预览版，新增星图/B站取材、真实主页截图与按需裁切、固定依赖自动安装、浏览器首次授权引导，以及Monet私有模块登记和生图台账。详见[预览版状态](docs/VERSION-0.4.0-dev.md)。客户机业务验收仍待执行，不能将本版称为完整迁移已通过。
 
-**2026-11-03封面修正：** 客户已回传两页实机截图，发现标题后贴和人物参考未落实的问题。新增[客户封面修正指引](docs/CUSTOMER_COVER_REPAIR.md)：封面花字默认一体生成，要求采用的人物必须实际传图。当前公开文生图入口不能传参考，已阻断把此类任务冒充文生图完成；参考上传/编辑仍须客户Codex按正式接口落实并验证。安装更新前先保留本机已改造的私有模块与当前工作稿。
+**2026-11-09 团队试用：** 本版纳入达人取材和后台截图修正，并附带已授权私有适配可调用的[单参考入口](docs/SINGLE_REFERENCE.md)。安装、版本固定、更新与问题回传见[团队试用指引](docs/TEAM_PILOT.md)。完整场景由代表机验收。
 
 **先直观看看这次更新：** [下载客户介绍 HTML](https://github.com/vkai4323-byte/PPT-work-TOOLs/raw/refs/heads/codex/workflow-preview-20261102/docs/workbench-update-guide.html)，保存后用浏览器打开。包含可点击流程、6个使用场景、一键复制话术，以及预览版与正式验收的说明；单文件可离线阅读。
 
@@ -73,7 +73,7 @@ $ppt-workbench 请先检查 PPT 环境，然后根据我的文案制作可编辑
 
 以后新项目、新聊天可直接说“帮我制作 PPT”；全局规则会优先路由到此技能。项目规则、显式工具要求、企业配置或禁用 MCP 等设置仍可能影响路由。若没有自动选中，显式调用 `$ppt-workbench`。不能把用户级安装理解为模型每次一定作出相同选择。
 
-系统要求：Windows x64、可写的用户目录，安装时能够访问 npm、Playwright 下载服务；缺少 Node 时还需要访问 nodejs.org。无需管理员权限，无需安装 SuperADC。已有 Node >=22.12 时复用；否则下载并校验 Node 24.14.0。Chromium 和 JS 依赖版本固定在 package-lock.json。默认使用系统微软雅黑，字体缺失会报错而非静默换字体。生成 PPTX 不要求安装 Office；要验证实际 PowerPoint 排版，需要 PowerPoint。
+系统要求：Windows x64、可写的用户目录，安装时能够访问官方依赖下载服务。无需管理员权限，无需安装 SuperADC。安装器只复用已验证版本与文件哈希的Node24.14.0，否则自动部署独立的固定版本，不替换系统Node。Chromium安装有整体/无进度超时，保留不完整及共享缓存，并使用独立尝试目录恢复。默认使用系统微软雅黑，字体缺失会报错而非静默换字体。生成PPTX不要求安装Office；实际PowerPoint排版需另行验证。
 
 ## 安装到哪里
 
@@ -141,3 +141,7 @@ officecli 适合读写已有 Office 文件、查询对象、做定点修改；�
 开发验收：`npm ci` 后运行 `npm test`；运行时安装使用 `npm ci --omit=dev`。实际验收记录见 `验收说明.md`。
 
 用户级技能目录及全局配置发现规则参考 [OpenAI Skills 文档](https://learn.chatgpt.com/docs/build-skills)和 [AGENTS.md 文档](https://learn.chatgpt.com/docs/agent-configuration/agents-md)。安装器和实际验收记录是本仓库行为的依据。
+# 团队试用
+
+团队安装、版本固定、更新及反馈见 [团队试用指引](docs/TEAM_PILOT.md)。
+

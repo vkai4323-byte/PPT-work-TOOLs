@@ -5,8 +5,9 @@ $python=Join-Path $RuntimeRoot 'workflow-python/Scripts/python.exe'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Workflow Python missing.' }
 $tools=Get-Content -LiteralPath (Join-Path $RuntimeRoot 'workflow-tools.json') -Raw -Encoding UTF8 | ConvertFrom-Json
 if (-not (Test-Path -LiteralPath $tools.officecli)) { throw 'Managed OfficeCLI missing.' }
-& $tools.officecli --version
-if ($LASTEXITCODE -ne 0) { throw 'Managed OfficeCLI cannot execute.' }
+$lock=Get-Content -LiteralPath (Join-Path $PSScriptRoot 'bootstrap-lock.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+if ((Get-FileHash -LiteralPath $tools.officecli -Algorithm SHA256).Hash.ToLowerInvariant() -ne $lock.officecli.sha256) {throw 'Managed OfficeCLI binary hash mismatch.'}
+Write-Host ('OfficeCLI fixed binary verified without execution: '+$lock.officecli.version)
 & $python (Join-Path $RuntimeRoot 'tools/workflow_doctor.py') $moduleRoot --officecli $tools.officecli
 if ($LASTEXITCODE -ne 0) { throw 'Workflow source/dependency check failed.' }
 & $python -m pip check

@@ -9,7 +9,8 @@ from pathlib import Path
 
 def installation_ready(result):
     return (result['integrity']['status']=='ready' and
-            all(dep.get('status')=='ready' for dep in result['dependencies'].values()))
+            all(dep.get('status')=='ready' for dep in result['dependencies'].values()) and
+            ('officecli' not in result or result['officecli']=='fixed_binary_hash_verified'))
 
 def inspect(root,officecli_path=None):
     manifest=json.loads((root/'manifest.json').read_text(encoding='utf-8'))
@@ -32,10 +33,13 @@ def inspect(root,officecli_path=None):
     office_status='missing'
     if office:
         try:
-            result=subprocess.run([office,'--version'],capture_output=True,timeout=15)
-            office_status='executable' if result.returncode==0 else 'version_check_failed'
-        except (OSError,subprocess.TimeoutExpired):
-            office_status='version_check_failed'
+            lock=Path(__file__).with_name('bootstrap-lock.json')
+            if lock.is_file():
+                expected=json.loads(lock.read_text(encoding='utf-8'))['officecli']['sha256']
+                office_status='fixed_binary_hash_verified' if hashlib.sha256(Path(office).read_bytes()).hexdigest()==expected else 'binary_hash_mismatch'
+            else:office_status='present_not_executed'
+        except (OSError,ValueError,KeyError):
+            office_status='binary_check_failed'
     return {'integrity':{'status':'failed' if failures else 'ready','failures':failures},
             'dependencies':deps,'officecli':office_status,
             'webbridge':{'daemon':'not_probed','extension':'not_verified','login':'not_verified'},

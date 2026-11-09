@@ -265,6 +265,8 @@ async def fetch_video(
         "owner": owner.get("name"),
         "owner_mid": owner.get("mid"),
         "cover_url": info.get("pic"),
+        "duration": info.get("duration"),
+        "description": info.get("desc"),
         "view": stat.get("view"),
         "danmaku": stat.get("danmaku"),
         "play_count": stat.get("view"),
