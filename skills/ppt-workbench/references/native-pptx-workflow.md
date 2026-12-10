@@ -83,3 +83,12 @@ PPTX 到手后先用 `pptx_inspect` 读取对应版本的页 ID，再指定页�
 当前范围：源文件快照、原生对象读稿、作用范围计划、OfficeCLI batch、差异门禁、版本交付。不是 PPTX↔HTML 双向同步，也没有通用的宿主选区读取或全自动视觉验收。
 
 提交时可一并传 `contextPatch:{focus,confirmed,pending}`，与新 current 写入同一个状态文件；数组替换前先读旧记录，未提供的项保留。`resume.lastRevision.contextUpdated=false` 表示该轮提交未同步待办，应核对。commit 只表示工作稿已保存，不代表用户确认。补图时还需读取 placement plan，版本变化会使旧布图/确认状态过期；按实际新稿重新核实，不批量冒认确认。
+
+
+## 原生讲稿备注和参考稿结构摘要
+
+在完整创意工作流安装后，可用托管 Python 运行 `modules/creator-workflow/scripts/pptx_template_kit.py`。如由其他宿主调用，使用同一托管 Python，并按需用 `--officecli` 提供已经核验的可执行文件路径。
+
+- `inspect-template --pptx <已保存参考PPTX> --out <结构JSON>` 读取画布、显式字号及字体、宽幅形状候选与备注覆盖。字体继承、实际母版外框和使用范围仍需按参考稿核对。
+- 写讲稿前先用 `pptx_adopt` 或 `pptx_resume` 定位当前已保存版本，核对页序。准备 UTF-8 JSON `{"notes":{"1":"第 1 页口述稿","3":"第 3 页口述稿"}}`，页码从 1 开始。调用 `set-notes --pptx <权威稿> --notes-json <讲稿JSON> --out <新PPTX>`。工具对独立副本写入，只将指定页的备注和必要关系记入新稿，重开逐页核对后才输出。用 `pptx_inspect` 读回新稿并核对需要保留的页和对象。需继续精修时，以当前版本哈希为前提用 `pptx_adopt` 登记该副本，将备注稿纳入原生项目历史。
+- `audit-deck --pptx <需检查PPTX> --out <审计JSON>` 提示备注覆盖、显式字号、矩形密度与数字圆标，结合本项目版式规则判断。可重复使用 `--forbid-text <本项目禁上屏词>` 查正文中的内部口径。该检查针对原生页面文字，图片内文字和实际版式仍需打开核对。

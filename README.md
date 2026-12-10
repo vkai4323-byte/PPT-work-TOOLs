@@ -138,7 +138,7 @@ officecli 适合读写已有 Office 文件、查询对象、做定点修改；�
 
 ## 边界与来源
 
-支持有限 HTML/CSS 方言，详见 `skills/ppt-workbench/references/dialect.md`。不支持任意网页转换、动画、讲稿备注、原生数据绑定图表、合并单元格或 SuperADC 的 UI 圈选批注。浏览器与 PowerPoint 字体渲染仍可能存在细微差异；其他字体、Office/WPS 版本应实际验收。
+支持有限 HTML/CSS 方言，详见 `skills/ppt-workbench/references/dialect.md`。HTML 导出支持正文和布局。需要原生讲稿备注时，导出后按 [原生讲稿备注](skills/ppt-workbench/references/native-pptx-workflow.md#原生讲稿备注和参考稿结构摘要) 写入新副本。任意网页转换、动画、原生数据绑定图表、合并单元格及 SuperADC 的 UI 圈选批注不在当前导出范围。浏览器与 PowerPoint 字体渲染仍可能存在细微差异；其他字体、Office/WPS 版本应实际验收。
 
 `src/vendor/deck-engine.mjs` 从用户已安装的 SuperADC 0.580.0 bundle 中按依赖闭包抽取，包含本次修补；版本、来源哈希、声明位置和改动记录在 PROVENANCE.json。宿主代理、账户、模型密钥、上下文服务未打包。独立适配器负责浏览器、缓存、文件锁、MCP 与安装。升级 SuperADC 不会自动改变此包；后续升级需重新抽取、检查和验证。
 

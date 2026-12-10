@@ -38,3 +38,12 @@ DOM的complete/naturalWidth只证明解码条件，不能证明截图像素已�
 落版调用 ppt-workbench，遵循已有 PPTX 与新建 deck 的路线和版本保护。素材状态按实际推进 planned → sourced/generated → reviewed → placed → verified。放入图片不等于已验收；必须实际查看变更页和关键裁切。
 
 需要生图时，先读取references/generation-rules.md v4；达人视频封面另必读references/cover-generation.md（2026-11-03），以其字图一体和实际人物参考要求覆盖旧的默认叠字做法。每张封面明确asset_type=social_video_cover及cover_contract_version=1，不能省略类型避开检查。PPT页文案保持可编辑，封面内花字默认一体生成并直接检查服务原图；需要达人/参考人物时实际传像素，不能只看图或改成无脸视角。当前文生图入口不能传参考，须由Codex补齐、验证适配，不能假成功。其余按图位落实创意、镜头、目标/请求/返回像素及实际视觉验收。客户回传两页截图说明已开展实机制作，不单凭截图宣称6张原图、参考上传或所有取材均已通过。费用依客户授权及重做条件执行，未知提交不重发。
+
+
+## 按槽位核对候选和制作本地示意图
+
+先确定创意与页面也可以。根据布图台账的 `slot_id` 随时补人或换人，需要批量核对时，用 `runtime.json` 的托管 Python 调用 `root/scripts/creator_qualify.py --input <候选JSON> --out <核验JSON> --out-csv <表格CSV> --out-md <汇总MD>`。同一创意页可以核验多个槽位，每个候选记录对应的 `slot_id`。
+
+- 输入 `creators` 数组，每条给出 `name`、`platform`（`douyin` 或 `bilibili`）、`exact_id`（已核实的数字字符串）、`niche_evidence`（已审看的账号或代表作依据）、`content_type` 和 `creator_type`。用 `slot_requirements` 指定必需平台及垂类包含或排除词。槽位选人只应用本项目显式提供的传播下限。若做作品复盘，填入可核实的 `views`、`fans` 并按任务设置 `thresholds`。浏览器公开卡片可作初筛。
+- `slot_candidate` 是符合当前筛选项的候选。只有持有已核对作品对应的公开披露、官方确认或有权访问的任务记录时才填已确认的 `commercial_status` 及 `commercial_evidence`。点赞仅用于初筛，分类、口播、作品和商业证据按现有路径分别核实。HTML 看图板按需附 `--render-board <文件>`，可显式 `--embed-images`。Excel 打开时以文本列导入长 ID，完整精确 ID 也可从 JSON 读回。
+- 提案需要用已获授权的本地底图、透明切图或真实视频帧制作创意拼贴时，调用 `root/scripts/cover_compose.py --input <规格JSON> --out <新图片>`。规格含 `mode`（`viral_cover`、`dialogue_slice`、`collage_grid`）、`width`、`height` 和对应的 `background`、`cutout`、`title_lines`、`subtitles` 或 `cards`。按实际图位先定画幅，检查字体、人物裁切和文案。随图落盘的 `.meta.json` 登记素材哈希并标注 `local_composite_concept`。用于已有本地素材的提案示意，按布图台账登记为概念，委托参考生图仍使用既有独立流程。

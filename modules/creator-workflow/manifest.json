@@ -123,6 +123,18 @@
     {
       "path": "requirements.txt",
       "sha256": "687672fb0f7c489e2fcbe628e1e4e1010d488351e0b5aae52e49369a4f948d87"
+    },
+    {
+      "path": "scripts/creator_qualify.py",
+      "sha256": "1bcd15bf610631e1a5d00c3537a7c37d15cf51823b0ced4a09f912e2740104f2"
+    },
+    {
+      "path": "scripts/cover_compose.py",
+      "sha256": "0e85e2f7534cc1a4edbb357b06f30a78d463997825c3658e7712b465eb06db74"
+    },
+    {
+      "path": "scripts/pptx_template_kit.py",
+      "sha256": "26a67d97cd35e967b669fe31047a35cf866d397d21fb6c5f99557421a24a148b"
     }
   ]
 }

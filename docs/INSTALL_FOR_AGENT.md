@@ -35,3 +35,8 @@ Workbench 通过本地 MCP 或 CLI 处理 HTML deck 和 PPTX 文件。Claude Opu
 `-RuntimeOnly` 安装 PPT 核心。OfficeCLI 写稿、达人取材、WebBridge、Monet 和预览/批注界面各有自己的目标机依赖，按宿主和工作范围验收。Workbench 输出本地路径，视觉复查需要 Agent 的读图工具能访问该文件。
 
 本地已用独立 MCP 客户端验证发现工具、保存图位、检查并导出。客户自有宿主与 Opus 的实际联调须在客户环境中完成。
+
+
+## 已安装后的本地提案工具
+
+完整创意工作流装好后，支持直接用 `workflow-python/Scripts/python.exe` 调用 `modules/creator-workflow/scripts` 下的槽位核对、封面合成和原生备注工具。Agent 按当前任务读取 [达人技能](../skills/workbench-creators/SKILL.md) 和 [原生编辑指引](../skills/ppt-workbench/references/native-pptx-workflow.md)，以独立参数调用，保留输出文件和版本记录。三个命令本身处理本地输入。首次安装仍需按锁文件获取依赖，在线取材和供应商生成仍依赖对应授权。客户自研宿主的调用与内网安装由代表机验证。
