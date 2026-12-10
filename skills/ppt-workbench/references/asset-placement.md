@@ -2,6 +2,13 @@
 
 用于用户要求整理图片、补图、调整图文比例或美术升级。先读当前页与模板，确定图片在说明什么，再选素材。不是每页都要头像、半身图和封面；文字初稿保留用户要求的简洁占位即可。
 
+## 图位比例与尺寸
+
+- 新建或改变尺寸的图位，从草稿开始确定比例。横版用 16:9 或 4:3，例如 640×360、480×360。竖版用 3:4 或 9:16，例如 360×480、360×640。方形头像、完整 Logo、指定模板框等用途可用所需比例，写明原因。为生成图另记目标像素、裁切安全区和素材实际尺寸。
+- HTML 在实际图框 `div`、`x-shape` 或 `img` 上填写 `data-ppt-image-slot="16:9"`，例外另加 `data-ppt-ratio-exception="所用模板指定的尺寸"`。填图后把标记留在实际图框上。比例检查读取 Chromium 布局后的实际宽高，允许 0.5% 相对误差。若容器压缩了图框或拉高了行，按实际尺寸调整布局。`deck_check` 返回页码、元素路径和实际宽高，未处理的比例错误会阻止 `deck_export`。
+- 在 `plan.slots` 为新建或改变尺寸的图位记录 `frame` 和 `aspectRatio`，例外填 `ratioExceptionReason`。无素材时就可用 `assets:[]`、`placements:[]` 写入。保留已有图位的原比例。旧计划可继续读取，补回本轮涉及的图位尺寸即可。
+- 原生稿先登记图位比例，再用 `pptx_inspect` 读取工作副本中该形状的 `geometry.cx/cy`，按计划核对。模板或既有图框继承其尺寸，需改变时只检查本轮授权范围。
+
 ## 素材角色
 
 | role | 用途 | 主要检查 |
@@ -12,7 +19,7 @@
 | brand | 官方 Logo、KV、产品资产 | 产品/IP/版本正确，符合指定模板和完整比例 |
 | decoration | 氛围与装饰 | 不挤占机制说明，不遮挡有效内容 |
 
-参考图片还需区分内容、版式、美术、品牌系统、人物结构、场景和不可变资产。生成时决定是传入参考像素、仅观察风格，还是仅提取信息；不能将所有上传图无差别传给生成模型。普通PPT场景素材默认少字/无字，页标题使用原生文本；完整视频封面另按workbench-creators/references/cover-generation.md执行，封面内花字默认一体生成，需要采用的人物实际传图。保留用户已确认的图片封面和真实截图；图中已烘焙的字不能谎称可单独编辑。
+参考图片还需区分内容、版式、美术、品牌系统、人物结构、场景和不可变资产。按 [视觉素材制作](visual-assets.md) 为每张参考决定传实际像素、观察后描述或只提取资料。普通 PPT 场景素材默认少字或无字，页标题使用原生文本。视频封面另按 workbench-creators/references/cover-generation.md 执行，封面内花字默认一体生成，需要采用的人物实际传图。保留用户已确认的图片封面和真实截图。图中已烘焙的字应在验收记录注明。
 
 只改已有图时固定正确区域，说明变化部分；不重新生成已经满意的主体。图像生成、官网资产下载和达人检索使用目标环境已授权的工具，不硬编码旧项目客户、角色或账号。
 
@@ -40,7 +47,7 @@
 
 native slideId 来自 PPTX 当前版本，deck slideId 来自 manifest。origin 可为 user/official/creator-work/generated/other。可补 frame（unit 为 px/emu/cm，含 x/y/width/height）和 layer。approved 只有用户真实确认才写 true。
 
-工具验证文件指纹、页面引用、框尺寸、计划版本，并保留旧计划；它不执行插图、不分析人脸、不判断图好不好。素材文件依旧保存在给定路径，跨机器迁移时连同素材和项目一起带走，并更新路径/指纹记录。
+工具验证文件指纹、页面引用、框尺寸、已登记图位的比例和计划版本，并保留旧计划；它不执行插图、不分析人脸、不判断图好不好。素材文件依旧保存在给定路径，跨机器迁移时连同素材和项目一起带走，并更新路径/指纹记录。
 
 ## 从图文关系到布局
 
@@ -64,7 +71,7 @@ native slideId 来自 PPTX 当前版本，deck slideId 来自 manifest。origin 
 slots 示例：
 
 ```json
-[{"id":"creator-work-1","slideId":"271","outputKind":"work-evidence","intent":"证明达人擅长漫展路人互动；保留作品标题","status":"needed"}]
+[{"id":"creator-work-1","slideId":"271","outputKind":"work-evidence","intent":"保留主要动作和作品标题","status":"needed","aspectRatio":"16:9","frame":{"unit":"cm","x":3,"y":5,"width":16,"height":9}}]
 ```
 
 outputKind：identity 身份图、work-evidence 真实作品、concept-cover 本次创意封面、scene-mockup 场景示意、brand 品牌资产、decoration 装饰。选图前写清人物/主体、动作、场景、要表现的结果，按表达目的填写 intent；不要把真实过往封面直接当成本次创意示意。

@@ -7,12 +7,13 @@ import { chromium } from 'playwright';
 import { readDeck, wrapSlide, resolveFont, writePptx, uniqueExportPath } from './vendor/deck-engine.mjs';
 import {projectLock as lock,snapshotUnderLock,projectSourceHash} from './project-state.mjs';
 import {validateElements} from './elements.mjs';
+import {imageSlotRatioError} from './image-slot-ratio.mjs';
 
 export const VERSION = JSON.parse(fs.readFileSync(new URL('../package.json',import.meta.url),'utf8')).version;
 const MANIFEST = 'super-adc-deck.json';
 const ID = /^[A-Za-z0-9_-]{1,64}$/;
 const sha = data => crypto.createHash('sha256').update(data).digest('hex');
-const ENGINE_KEY = sha(Buffer.concat([fs.readFileSync(import.meta.filename),fs.readFileSync(new URL('./vendor/deck-engine.mjs',import.meta.url))]));
+const ENGINE_KEY = sha(Buffer.concat([fs.readFileSync(import.meta.filename),fs.readFileSync(new URL('./vendor/deck-engine.mjs',import.meta.url)),fs.readFileSync(new URL('./image-slot-ratio.mjs',import.meta.url))]));
 const json = x => JSON.stringify(x,null,2)+'\n';
 const escape = x => String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 function inside(root,file) { const rel=path.relative(root,file); return !rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel); }
@@ -151,6 +152,24 @@ export class Workbench {
               await Promise.all([...document.images].map(i=>i.decode().catch(()=>{})));
               const api=window.__deck;
               if(!api) throw new Error('测量引擎未加载。');
+              const imageSlots=[];
+              const legacyLabel=/^(?:图片占位(?:图|框)?|图像占位(?:图|框)?|待补图|待替换图片|image placeholder|photo placeholder)$/i;
+              const legacyId=/(?:^|[-_])(?:image|photo|picture|img)[-_](?:slot|placeholder)(?:$|[-_])/i;
+              for (const el of document.querySelectorAll('div,x-shape,img,[data-ppt-image-slot],[data-ppt-ratio-exception]')) {
+                const aspectRatio=el.getAttribute('data-ppt-image-slot');
+                const ratioExceptionReason=el.getAttribute('data-ppt-ratio-exception');
+                const elementId=el.getAttribute('data-ppt-id');
+                const labelledPlaceholder=legacyLabel.test(el.textContent.trim())&&!el.querySelector('div,x-shape,img');
+                if (aspectRatio===null && ratioExceptionReason===null && !legacyId.test(elementId||'') && !labelledPlaceholder) continue;
+                const bounds=el.getBoundingClientRect();
+                const rotated=getComputedStyle(el).transform!=='none';
+                imageSlots.push({path:api.pathOf(el),elementId,tag:el.tagName,width:rotated?el.offsetWidth:bounds.width,
+                  height:rotated?el.offsetHeight:bounds.height,aspectRatio:aspectRatio??undefined,
+                  ratioExceptionReason:ratioExceptionReason??undefined});
+                // Adapter metadata is used for diagnostics only. The deck dialect stays closed.
+                el.removeAttribute('data-ppt-image-slot');
+                el.removeAttribute('data-ppt-ratio-exception');
+              }
               api.validate();
               const scene=api.extract();
               const fixAnchors=items=>{for(const item of items||[]) {
@@ -168,8 +187,12 @@ export class Workbench {
               const diagnostics=[...api.diagnostics];
               for(const img of document.images) if(!img.naturalWidth) diagnostics.push({level:'error',path:api.pathOf(img),message:'图片加载失败：'+img.getAttribute('src')});
               const elementRefs=[...document.querySelectorAll('[data-ppt-id]')].map(el=>({elementId:el.getAttribute('data-ppt-id'),path:api.pathOf(el)}));
-              return {scene,diagnostics,loadedFonts:api.loadedFonts(),elementRefs};
+              return {scene,diagnostics,loadedFonts:api.loadedFonts(),elementRefs,imageSlots};
             });
+            for (const slot of result.imageSlots) {
+              const message=['DIV','X-SHAPE','IMG'].includes(slot.tag) ? imageSlotRatioError(slot) : '请在 div、x-shape 或 img 上声明图片图位。';
+              if (message) result.diagnostics.push({level:'error',code:'image-slot-ratio',path:slot.path,elementId:slot.elementId,message});
+            }
             if(result.scene?.id!==slide.id) result.diagnostics.push({level:'error',path:'section',message:'section id 必须与页面文件名一致。'});
             if(!result.loadedFonts.some(f=>f.startsWith(font.family+' '))) result.diagnostics.push({level:'error',path:'section',message:'目标字体未成功加载：'+font.family+'。请安装该字体或明确修改清单 fonts。'});
             // Canvas overflow is an error in this adapter, rather than merely a warning.

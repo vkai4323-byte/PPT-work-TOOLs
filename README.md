@@ -32,6 +32,8 @@
 
 安装方式：克隆指定预览分支后运行根目录 `install.ps1`；没有 Git 时下载[预览分支ZIP](https://github.com/vkai4323-byte/PPT-work-TOOLs/archive/refs/heads/codex/workflow-preview-20261102.zip)，或下载[独立预览安装包](downloads/PPT-Workbench-Codex-0.4.0-dev-preview.zip?raw=1)。代码仓库和独立安装包均包含安装器和必要工作流源码，首次安装自动从官方源获取固定依赖；无需客户分别配置工具。
 
+接入自有 Agent 或 Claude Opus 时，可独立安装 PPT 运行时并通过本地 MCP 或 CLI 调用。具体配置和验证范围见 [自有 Agent 接入](docs/INSTALL_FOR_AGENT.md)。
+
 ```powershell
 git clone --branch codex/workflow-preview-20261102 https://github.com/vkai4323-byte/PPT-work-TOOLs.git
 cd PPT-work-TOOLs
@@ -104,6 +106,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File .\uninstall.ps1
 ## 如何制作与继续改稿
 
 deck 项目保存为 `super-adc-deck.json` + `slides/*.html` + `assets/`；原生项目保存为 `ppt-workbench-native.json` + `versions/` + `work/` + `plans/`。MCP 共 25 个工具：原有16个 deck 工具、7个 pptx_* 工具，以及 ppt_asset/ppt_placement_plan。原生稿保持原始页面尺寸，不转换为1920×1080。
+
+提案大纲、逐页文案、讲者口述和结构改写见 [广告提案文稿](skills/ppt-workbench/references/proposal-writing.md)。收到截图、图片稿或外部 HTML 需要重构时，先按 [重建路线](skills/ppt-workbench/references/rebuild-routing.md) 确定可编辑范围和验收要求。
 
 check 在 Chromium 中测量全部页面，返回页码、元素路径和文字诊断；未变化页按源文件、资源、字体、浏览器及引擎指纹复用测量。export 在检查无错误后导出原生文本框、表格、形状、图片，保存新版本并更新 progress.md。错误示例包括文字重叠、超出画布、图片或字体缺失。
 

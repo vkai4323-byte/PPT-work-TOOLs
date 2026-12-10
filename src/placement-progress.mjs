@@ -1,3 +1,5 @@
+import {imageSlotRatioError} from './image-slot-ratio.mjs';
+
 // These are caller-observed workflow facts, never automatic visual judgments.
 export const slotStates=['needed','blocked','acquired','placed','shown','approved','rejected'];
 export const outputKinds=['identity','work-evidence','concept-cover','scene-mockup','brand','decoration'];
@@ -9,6 +11,12 @@ export function validateSlots(slots,assets,placements,slideIds,sourceHash){
     if(!s.id||ids.has(s.id)||!slideIds.includes(s.slideId))throw new Error('图位 ID 重复、缺失或页面无效。');
     ids.add(s.id);
     if(!slotStates.includes(s.status)||!outputKinds.includes(s.outputKind)||!s.intent?.trim())throw new Error('图位需要有效 status、outputKind 和 intent。');
+    if(s.frame!==undefined||s.aspectRatio!==undefined||s.ratioExceptionReason!==undefined){
+      const frame=s.frame;
+      if(!frame||!['px','emu','cm'].includes(frame.unit)||![frame.x,frame.y].every(Number.isFinite))throw new Error(`第 ${s.slideId} 页图位 ${s.id} 需要有效的放置框和单位。`);
+      const issue=imageSlotRatioError({...frame,aspectRatio:s.aspectRatio??'',ratioExceptionReason:s.ratioExceptionReason});
+      if(issue)throw new Error(`第 ${s.slideId} 页图位 ${s.id}：${issue}`);
+    }
     const asset=assets.find(a=>a.id===s.assetId);
     if(s.assetId&&!asset)throw new Error('图位素材不存在。');
     if(['acquired','placed','shown','approved','rejected'].includes(s.status)&&!asset)throw new Error('已取材图位必须关联本地素材。');

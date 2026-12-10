@@ -20,9 +20,12 @@
 
 ## 样式范围
 
-支持纯色、线性渐变及有限径向渐变；统一边框；单值 border-radius；单层 box-shadow（spread=0）；opacity。支持 flex/grid、固定尺寸、padding、绝对定位 left/top/right/bottom。rotate 只用于定位元素。
+支持纯色、线性渐变及有限径向渐变，统一边框、单值 border-radius、单层 box-shadow（spread=0）和 opacity。支持 flex/grid、固定尺寸、padding、绝对定位 left/top/right/bottom。rotate 只用于定位元素。
 
-不支持 style 标签、class、margin、z-index、overflow、filter、mask、clip-path、mix-blend-mode、text-shadow、脚本、外部网络资源、动画。后面的兄弟元素覆盖前面的。最多 200 元素、15 层嵌套。
+- `div`、`h1/h2/h3/p`、`ul/ol` 支持非负 px 或 `auto` 外边距，例如 `margin:24px auto`。图片需要外部间距时可以使用父容器。
+- `div` 和上述文字块可用一条单边实线，比如 `border-left:8px solid #FFCC66`。强调线导出为可编辑形状，文字保留可编辑。统一边框可继续使用。多边混用样式及单边虚线会报错。
+
+不支持 style 标签、class、z-index、overflow、filter、mask、clip-path、mix-blend-mode、text-shadow、脚本、外部网络资源、动画。后面的兄弟元素覆盖前面的。最多 200 元素、15 层嵌套。
 
 没有讲稿备注、动画或数据绑定图表导出；有这类要求时选择相应原 PPT 编辑工具。图表可用 SVG 与 HTML 标签表达，数据必须来自用户或标注为示例。
 

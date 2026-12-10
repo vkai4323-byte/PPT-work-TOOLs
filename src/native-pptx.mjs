@@ -21,7 +21,7 @@ function current(projectPath){const ctx=load(projectPath),file=safe(ctx.root,ctx
 function nodes(el,name){return Array.from(el.getElementsByTagNameNS('*',name));}
 function attr(el,name){return el?.getAttribute(name)||'';}
 function textRuns(el){if(el.localName==='t')return el.textContent;if(el.localName==='br')return '\v';if(el.localName==='tab')return '\t';return Array.from(el.childNodes||[]).map(textRuns).join('');}
-function xml(text){if(/<!DOCTYPE|<!ENTITY/i.test(text))throw new Error('不支持带实体声明的 XML。');return new DOMParser({onError:(_level,message)=>{throw new Error('XML 解析失败：'+message);}}).parseFromString(text,'application/xml');}
+function xml(text){if(/<!DOCTYPE|<!ENTITY/i.test(text))throw new Error('不支持带实体声明的 XML。');return new DOMParser({onError:(_level,message)=>{throw new Error('XML 解析失败：'+message);}}).parseFromString(text.replace(/^\uFEFF/,''),'application/xml');}
 function canon(el){
   if(el.nodeType===3||el.nodeType===4)return el.parentNode?.localName==='t'||el.data.trim()?el.data:'';
   if(el.nodeType!==1&&el.nodeType!==9)return '';
@@ -30,7 +30,13 @@ function canon(el){
   return JSON.stringify([el.namespaceURI||'',el.localName,attrs,children]);
 }
 const relFile=p=>path.posix.join(path.posix.dirname(p),'_rels',path.posix.basename(p)+'.rels');
-function relTarget(part,target){const p=path.posix.normalize(path.posix.join(path.posix.dirname(part),decodeURI(target)));if(p.startsWith('../')||p.startsWith('/'))throw new Error('PPTX 内部关系路径无效。');return p;}
+function relTarget(part,target){
+  const decoded=decodeURI(target);
+  const resolved=decoded.startsWith('/')?decoded.slice(1):path.posix.join(path.posix.dirname(part),decoded);
+  const p=path.posix.normalize(resolved);
+  if(p==='..'||p.startsWith('../')||p.startsWith('/'))throw new Error('PPTX 内部关系路径无效。');
+  return p;
+}
 async function inspectBytes(bytes,file){
   const zip=await JSZip.loadAsync(bytes),parts={},docs=new Map(),relationships=new Map(),issues=[];
   for(const [name,entry] of Object.entries(zip.files)){
@@ -67,8 +73,35 @@ async function inspectBytes(bytes,file){
   const size=nodes(presentation,'sldSz')[0];
   return {ok:issues.length===0,file,hash:hash(bytes),bytes:bytes.length,size:{cx:Number(attr(size,'cx')),cy:Number(attr(size,'cy'))},pages,parts,owners:Object.fromEntries(Object.entries(owners).map(([k,v])=>[k,[...v]])),issues,modelImageInputs:0};
 }
-export async function inspectPptx({file,slideIds}){
+function auditApprovedCopy(pages,approvedCopy){
+  if(!Array.isArray(approvedCopy))throw new Error('approvedCopy 必须为数组。');
+  const issues=[],seen=new Set();
+  const withoutLineBreaks=text=>text.replace(/[\r\n\v]/g,'');
+  for(const entry of approvedCopy){
+    if(!entry||typeof entry.slideId!=='string'||!entry.slideId||typeof entry.shapeId!=='string'||!entry.shapeId||typeof entry.text!=='string'){
+      throw new Error('核对定稿需要字符串 slideId、shapeId 和原文 text。');
+    }
+    const {slideId,shapeId,text}=entry;
+    const id=JSON.stringify([slideId,shapeId]);
+    if(seen.has(id))throw new Error(`重复的定稿对象：${slideId}/${shapeId}`);
+    seen.add(id);
+    const page=pages.find(p=>p.slideId===slideId);
+    const object=page?.objects.find(o=>o.shapeId===shapeId);
+    if(!object){
+      issues.push({code:'approved-copy-target-missing',page:page?.page,slideId,shapeId});
+    }else if(withoutLineBreaks(object.text)!==withoutLineBreaks(text)){
+      issues.push({code:'approved-copy-mismatch',page:page.page,slideId,shapeId,expected:text,actual:object.text});
+    }
+  }
+  return {ok:issues.length===0,checked:approvedCopy.length,matched:approvedCopy.length-issues.length,issues};
+}
+export async function inspectPptx({file,slideIds,approvedCopy}){
   absolute(file);const r=await inspectBytes(fs.readFileSync(file),file);const {parts,owners,...result}=r;
+  if(approvedCopy!==undefined){
+    result.copyAudit=auditApprovedCopy(r.pages,approvedCopy);
+    result.issues=[...r.issues,...result.copyAudit.issues];
+    result.ok=r.ok&&result.copyAudit.ok;
+  }
   result.pages=slideIds?r.pages.filter(p=>slideIds.includes(p.slideId)):outline(r);return result;
 }
 function outline(index){return index.pages.map(p=>({page:p.page,slideId:p.slideId,title:p.title,objects:p.objects.length,images:p.objects.reduce((n,o)=>n+o.images.length,0)}));}

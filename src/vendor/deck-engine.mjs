@@ -304,7 +304,8 @@ function $Ft() {
   function b(P) {
     y(P);
     for (var C = P.style, N = 0; N < C.length; N += 1) {
-      var V = C[N], W = C.getPropertyValue(V).trim(), oe = c.some(function(pe) {
+      var V = C[N], W = C.getPropertyValue(V).trim(), margin = /^margin-(top|right|bottom|left)$/.test(V);
+      var oe = margin ? /^(DIV|H1|H2|H3|P|UL|OL)$/.test(P.tagName) && /^(auto|(?:\d+(?:\.\d+)?|\.\d+)px)$/.test(W) : c.some(function(pe) {
         return pe.test(V);
       });
       if (!oe) {
@@ -417,13 +418,47 @@ function $Ft() {
     var N = I(P.backgroundColor, C);
     return N ? { type: "solid", color: N } : null;
   }
-  function A(P, C) {
-    var N = parseFloat(P.borderTopWidth);
-    if (!N || P.borderTopStyle === "none") return null;
-    var V = ["Top", "Right", "Bottom", "Left"].every(function(W) {
-      return P["border" + W + "Width"] === P.borderTopWidth && P["border" + W + "Style"] === P.borderTopStyle && P["border" + W + "Color"] === P.borderTopColor;
+  function borderInfo(css, opacity) {
+    const sides = ['Top', 'Right', 'Bottom', 'Left'];
+    const painted = sides.filter(side => parseFloat(css['border' + side + 'Width']) > 0 && css['border' + side + 'Style'] !== 'none');
+    if (!painted.length) return null;
+    const [side] = painted;
+    const width = css['border' + side + 'Width'];
+    const style = css['border' + side + 'Style'];
+    const color = css['border' + side + 'Color'];
+    if (painted.length === 1 && style === 'solid') return {side, w: parseFloat(width), color: I(color, opacity)};
+    const uniform = sides.every(edge => css['border' + edge + 'Width'] === width &&
+      css['border' + edge + 'Style'] === style && css['border' + edge + 'Color'] === color);
+    return uniform ? {w: parseFloat(width), color: I(color, opacity), dash: style} : {nonUniform: true};
+  }
+  function accentBorder(border, box, radius, elementPath) {
+    const {side, w: width, color} = border;
+    const vertical = side === 'Left' || side === 'Right';
+    const length = vertical ? box.h : box.w;
+    const depth = vertical ? box.w : box.h;
+    const corner = Math.min(radius, length / 2, depth / 2);
+    const inner = Math.max(0, corner - width);
+    const join = Math.max(corner, width);
+    const arc = 0.5522847498307936;
+    const bend = corner * (1 - arc);
+    const edge = [
+      ['M', 0, corner], ['C', 0, bend, bend, 0, corner, 0], ['L', length - corner, 0],
+      ['C', length - bend, 0, length, bend, length, corner], ['L', length, join],
+      ['C', length, join - inner * arc, length - bend, width, length - corner, width],
+      ['L', corner, width], ['C', bend, width, 0, join - inner * arc, 0, join], ['Z']
+    ];
+    const point = (x, y) => {
+      if (side === 'Right') return [box.x + box.w - y, box.y + x];
+      if (side === 'Bottom') return [box.x + box.w - x, box.y + box.h - y];
+      if (side === 'Left') return [box.x + y, box.y + box.h - x];
+      return [box.x + x, box.y + y];
+    };
+    const cmds = edge.map(([command, ...coords]) => {
+      const result = [command];
+      for (let i = 0; i < coords.length; i += 2) result.push(...point(coords[i], coords[i + 1]));
+      return result;
     });
-    return V ? { w: N, color: I(P.borderTopColor, C), dash: P.borderTopStyle } : { nonUniform: !0 };
+    return {type: 'path', name: 'border-' + side.toLowerCase(), path: elementPath, box, cmds, fill: color ? {type: 'solid', color} : null, line: null, closed: true};
   }
   function T(P, C) {
     if (!P.boxShadow || P.boxShadow === "none") return null;
@@ -431,7 +466,7 @@ function $Ft() {
     return { inset: /inset/.test(N), x: oe[0] || 0, y: oe[1] || 0, blur: oe[2] || 0, spread: oe[3] || 0, color: W };
   }
   function k(P) {
-    return P.backgroundImage && P.backgroundImage !== "none" || I(P.backgroundColor) || parseFloat(P.borderTopWidth) && P.borderTopStyle !== "none" || P.boxShadow && P.boxShadow !== "none";
+    return P.backgroundImage && P.backgroundImage !== "none" || I(P.backgroundColor) || ["Top", "Right", "Bottom", "Left"].some(side => parseFloat(P["border" + side + "Width"]) && P["border" + side + "Style"] !== "none") || P.boxShadow && P.boxShadow !== "none";
   }
   function R(P) {
     return parseFloat(P.borderTopLeftRadius) || 0;
@@ -703,11 +738,16 @@ function $Ft() {
       }
     }), { type: "group", name: P.getAttribute("aria-label") || "svg", path: h(P), box: L(P), items: N };
   }
-  function ne(P, C, N) {
-    var V = getComputedStyle(P), W = L(P), oe = A(V, C);
-    oe && oe.nonUniform && m("error", P, "边框四边必须一致（单边强调线请用单独的元素）");
-    var de = T(V, C);
-    return de && de.spread && m("error", P, "box-shadow 不支持 spread"), { type: "shape", name: P.tagName.toLowerCase(), path: h(P), geom: N, radius: R(V), box: W, fill: B(V, C), line: oe && !oe.nonUniform ? oe : null, effects: de ? [de] : [] };
+  function ne(P, C, N, text) {
+    const style = getComputedStyle(P), box = L(P), border = borderInfo(style, C), radius = R(style);
+    const supportedAccent = border?.side && /^(DIV|H1|H2|H3|P|UL|OL)$/.test(P.tagName);
+    if (border?.nonUniform || (border?.side && !supportedAccent)) m("error", P, "边框须四边一致，或为 div 和文字块的一条实线");
+    const shadow = T(style, C);
+    if (shadow?.spread) m("error", P, "box-shadow 不支持 spread");
+    const elementPath = h(P);
+    const shape = {type: "shape", name: P.tagName.toLowerCase(), path: elementPath, geom: N, radius, box,
+      fill: B(style, C), line: border && !border.nonUniform && !border.side ? border : null, effects: shadow ? [shadow] : [], text};
+    return supportedAccent ? {type: "group", name: "accent", path: elementPath, box, items: [shape, accentBorder(border, box, radius, elementPath)]} : shape;
   }
   function le(P, C) {
     var N = getComputedStyle(P);
@@ -753,8 +793,7 @@ function $Ft() {
       if (e.has(W)) {
         var Se = se(P, V);
         if (k(N)) {
-          var be = ne(P, V, R(N) ? "roundRect" : "rect");
-          be.text = ue(P, [Se]), C.push(be);
+          C.push(ne(P, V, R(N) ? "roundRect" : "rect", ue(P, [Se])));
         } else
           C.push({ type: "text", name: W.toLowerCase(), path: h(P), box: L(P), text: ue(P, [Se]) });
         var Me = K(N), x = P.getBoundingClientRect().height - Me.t - Me.b, fe = Se.lines.length * Se.lineHeight;

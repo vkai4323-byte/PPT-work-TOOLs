@@ -2,7 +2,7 @@
   "sourceProduct": "SuperADC",
   "sourceVersion": "0.580.0",
   "sourceBundleSHA256": "ba844e3ab8842a90b7064f9599a3c949494618a5da832e88535589b28d06fd6d",
-  "extractedSHA256": "9298692054a663fdd2950ccba221999468cec8f339519046c89257431b9762d1",
+  "extractedSHA256": "6fa672f093f2859ebbe960c942f7360646030f783a8460bac3009d58e35d2411",
   "roots": {
     "Um": "readDeck",
     "p_e": "wrapSlide",
@@ -393,5 +393,13 @@
       "sourceLine": 127714,
       "override": false
     }
-  ]
+  ],
+  "dialectParity": {
+    "sourceVersion": "0.600.0",
+    "sourceBundleSHA256": "08c2926dc587a10905729e5d1df2588daad39e6ec360bdda0a688a4651282fe0",
+    "changes": [
+      "Measure supported non-negative px or auto margin on div and text blocks",
+      "Export a single solid accent border as an editable path"
+    ]
+  }
 }

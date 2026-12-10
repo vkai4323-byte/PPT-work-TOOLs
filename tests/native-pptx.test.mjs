@@ -14,7 +14,7 @@ async function fixture(name){
  const file=path.join(root,name+'.pptx'),z=new JSZip();
  z.file('ppt/presentation.xml',`<p:presentation xmlns:p="${P}" xmlns:r="${R}"><p:sldIdLst><p:sldId id="700" r:id="b"/><p:sldId id="500" r:id="a"/></p:sldIdLst><p:sldSz cx="12192000" cy="6858000"/></p:presentation>`);
  z.file('ppt/_rels/presentation.xml.rels',rels([['a','slide','slides/slide1.xml'],['b','slide','slides/slide2.xml']]));
- for(const i of [1,2]){z.file(`ppt/slides/slide${i}.xml`,`<p:sld xmlns:p="${P}" xmlns:a="${A}" xmlns:r="${R}"><p:cSld><p:spTree>${shape('2','确认文案'+i)}${shape('3','其他文案'+i)}</p:spTree></p:cSld></p:sld>`);z.file(`ppt/slides/_rels/slide${i}.xml.rels`,rels([['theme','theme','../theme/theme1.xml']]));}
+ for(const i of [1,2]){z.file(`ppt/slides/slide${i}.xml`,`<p:sld xmlns:p="${P}" xmlns:a="${A}" xmlns:r="${R}"><p:cSld><p:spTree>${shape('2','确认文案'+i)}${shape('3','其他文案'+i)}</p:spTree></p:cSld></p:sld>`);z.file(`ppt/slides/_rels/slide${i}.xml.rels`,rels([['theme','theme',i===1?'/ppt/theme/theme1.xml':'../theme/theme1.xml']]));}
  z.file('ppt/theme/theme1.xml',`<a:theme xmlns:a="${A}" name="original"/>`);
  fs.writeFileSync(file,await z.generateAsync({type:'nodebuffer'}));return file;
 }
@@ -32,9 +32,23 @@ test('adoption follows presentation order, snapshots input, and reports precise 
 });
 test('element color edit commits new native version without altering original or other slide',async()=>{
  const a=await setup('color'),original=fs.readFileSync(a.file),p=await prep(a);
- await mutate(p.workingFile,'ppt/slides/slide2.xml',s=>s.replace('FFFFFF','FFCC66'));
+ await mutate(p.workingFile,'ppt/slides/slide2.xml',s=>'\uFEFF'+s.replace('FFFFFF','FFCC66'));
+ await mutate(p.workingFile,'ppt/slides/_rels/slide1.xml.rels',s=>'\uFEFF'+s);
  const report=await reviewPptx({projectPath:a.projectPath,revisionId:p.revisionId});assert.equal(report.ok,true,JSON.stringify(report));assert.deepEqual(report.changedSlides,['700']);assert.equal(report.textChanges.length,0);
  const c=await commitPptx({projectPath:a.projectPath,revisionId:p.revisionId,expectedCandidateHash:report.candidateHash,validation:{structure:'测试夹具关系完整','visual':'机械颜色修改，本测试未运行视觉验收'}});assert.equal(c.ok,true);assert.deepEqual(fs.readFileSync(a.file),original);assert.notEqual(c.outputPath,p.workingFile);
+});
+
+test('approved copy checks exported objects exactly except for line breaks',async()=>{
+ const file=await fixture('approved-copy');
+ await mutate(file,'ppt/slides/slide2.xml',s=>s.replace('确认文案2','确认</a:t></a:r><a:br/><a:r><a:t xml:space="preserve"> 文案2，总计 3 件。'));
+ const target={slideId:'700',shapeId:'2',text:'确认 文案2，总计 3 件。'};
+ const ok=await inspectPptx({file,approvedCopy:[target]});
+ assert.equal(ok.ok,true);assert.deepEqual(ok.copyAudit,{ok:true,checked:1,matched:1,issues:[]});
+ const wrong=await inspectPptx({file,approvedCopy:[{...target,text:'确认文案2,总计 4 件。'},{...target,shapeId:'99'}]});
+ assert.equal(wrong.ok,false);
+ assert.deepEqual(wrong.issues.map(i=>i.code),['approved-copy-mismatch','approved-copy-target-missing']);
+ assert.equal(wrong.issues[0].actual,'确认\v 文案2，总计 3 件。');
+ await assert.rejects(inspectPptx({file,approvedCopy:[target,target]}),/重复的定稿对象/);
 });
 
 test('commit updates context with version, preserves unspecified context, rejects invalid patch before saving',async()=>{

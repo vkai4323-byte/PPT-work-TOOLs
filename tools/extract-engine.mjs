@@ -7,6 +7,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { parse } from '@babel/parser';
 import traverseModule from '@babel/traverse';
+import {applyDeckDialectParity,dialectParityEvidence} from './deck-dialect-parity.mjs';
 const traverse = traverseModule.default || traverseModule;
 const sourcePath = process.argv[2];
 if (!sourcePath) throw new Error('Usage: node tools/extract-engine.mjs <SuperADC bundle/index.js>');
@@ -60,12 +61,14 @@ code=code.replace('"*": ["style"]','"*": ["style", "data-ppt-id"]').replace('"vi
 const metadataTarget='var Se = o[W.tagName] || o["*"], be = 0';
 if(code.split(metadataTarget).length!==2)throw new Error('Metadata patch target changed');
 code=code.replace(metadataTarget,'var Se = (o[W.tagName] || o["*"]).concat(["data-ppt-id"]), be = 0');
+code=applyDeckDialectParity(code);
 fs.writeFileSync(path.join(root,'src/vendor/deck-engine.mjs'),code);
 const provenance = {
   sourceProduct:'SuperADC', sourceVersion:'0.580.0', sourceBundleSHA256:crypto.createHash('sha256').update(source).digest('hex'),
   extractedSHA256:crypto.createHash('sha256').update(code).digest('hex'),
   roots, modifications:['Use pinned jszip instead of bundled copy','Resolve optional font directory under PPT_WORKBENCH_HOME or ~/.ppt-workbench','Replace host measurement outside this vendor file with independent Playwright adapter','Remove table bodyPr insets/anchor so measured tcPr padding and vertical alignment are honored'],
   stableElementMetadata:'Allow data-ppt-id metadata on HTML/SVG; uniqueness and edits validated by adapter',
+  dialectParity:dialectParityEvidence,
   declarations:entries.map(e=>({name:e.name,sourceLine:e.path?.node.loc.start.line ?? null,override:!!e.override})),
 };
 fs.writeFileSync(path.join(root,'PROVENANCE.json'),JSON.stringify(provenance,null,2)+'\n');

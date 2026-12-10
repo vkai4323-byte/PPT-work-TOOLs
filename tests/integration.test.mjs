@@ -43,6 +43,55 @@ test('overflow and overlap report paths and refuse export',async()=>{
   const report=await bench.check(manifest);assert.equal(report.ok,false);assert.ok(report.issues.some(i=>i.path&&i.message.includes('重叠')));assert.ok(report.issues.some(i=>i.message.includes('超出画布')));
   assert.equal((await bench.export(manifest)).exported,false);assert.equal(fs.readdirSync(path.join(path.dirname(manifest),'exports')).length,0);
 });
+test('supported margins and single solid borders survive native PPTX export',async()=>{
+  const manifest=make('margin-and-accent');
+  put(manifest,'cover',frame('cover',h('单边强调线')+
+    '<p data-ppt-id="accent-caption" style="margin-left:48px;width:480px;border-left:8px solid #FFCC66;padding:12px;font-size:32px">保留原生文字</p>'+
+    '<div data-ppt-id="accent-card" style="margin:24px auto;width:600px;height:160px;border-right:12px solid #33B7A0;border-radius:24px;background:#243447"></div>'));
+  const inspection=await bench.inspect(manifest,'cover');
+  assert.equal(inspection.ok,true,JSON.stringify(inspection.issues));
+  const box=id=>inspection.pages[0].elements.find(el=>el.elementId===id).box;
+  assert.equal(box('accent-caption').x,176);
+  assert.equal(box('accent-card').x,660);
+  const result=await bench.export(manifest);
+  assert.equal(result.exported,true,JSON.stringify(result.issues));
+  const zip=await JSZip.loadAsync(fs.readFileSync(result.path));
+  const xml=await zip.file('ppt/slides/slide1.xml').async('string');
+  assert.match(xml,/name="border-left \d+"/);
+  assert.match(xml,/name="border-right \d+"/);
+  assert.match(xml,/<a:custGeom>/);
+  assert.match(xml,/<a:t>保留原生文字<\/a:t>/);
+
+  put(manifest,'cover',frame('cover',h('不支持的变体')+
+    '<p style="margin-left:-8px;border-top:4px dashed #FFCC66;font-size:32px">检测不受支持的边距和边框</p>'));
+  const invalid=await bench.export(manifest);
+  assert.equal(invalid.exported,false);
+  assert.ok(invalid.issues.some(i=>i.message.includes('margin-left')));
+  assert.ok(invalid.issues.some(i=>i.message.includes('边框须')));
+});
+test('image slot checks use the rendered frame and block export on ratio errors',async()=>{
+  const manifest=make('image-slot-ratios');
+  const slot=(id,ratio,width,height,extra='')=>`<div data-ppt-id="${id}" ${ratio?`data-ppt-image-slot="${ratio}"`:''} ${extra} style="width:${width}px;height:${height}px;background:#243447"></div>`;
+  put(manifest,'cover',frame('cover',
+    '<div style="display:flex;width:550px">'+slot('cover-art','16:9',640,360)+'</div>'+
+    '<x-shape kind="rect" style="width:500px;height:160px;background:#243447;font-size:28px">图片占位</x-shape>'+
+    slot('avatar','1:1',90,90)));
+  const failed=await bench.check(manifest);
+  const issues=failed.issues.filter(i=>i.code==='image-slot-ratio');
+  assert.equal(issues.length,3,JSON.stringify(failed.issues));
+  assert.match(issues.find(i=>i.elementId==='cover-art').message,/550 × 360/);
+  assert.match(issues.find(i=>i.elementId==='avatar').message,/例外原因/);
+  assert.ok(issues.some(i=>i.elementId===null&&i.path&&i.page===1));
+  assert.equal((await bench.export(manifest)).exported,false);
+  assert.equal(fs.readdirSync(path.join(path.dirname(manifest),'exports')).length,0);
+
+  put(manifest,'cover',frame('cover',h('回读图框')+
+    '<div style="display:flex;gap:24px">'+slot('cover-art','16:9',640,360)+slot('work-example','4:3',480,360)+
+    slot('portrait','3:4',225,300)+slot('vertical','9:16',180,320)+'</div>'+
+    slot('avatar','1:1',90,90,'data-ppt-ratio-exception="圆形头像"')));
+  const fixed=await bench.export(manifest);
+  assert.equal(fixed.exported,true,JSON.stringify(fixed.issues));
+});
 test('incremental editing remeasures only changed page and protects stale matches',async()=>{
   const manifest=make('incremental',['a','b']);await bench.check(manifest);
   const originalB=fs.readFileSync(path.join(path.dirname(manifest),'slides','b.html'),'utf8');
