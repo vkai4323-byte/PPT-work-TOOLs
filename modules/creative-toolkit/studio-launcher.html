@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>创意工作台 · 离线场景启动器</title>
+<style>
+:root {
+  --bg: #f6f7fb;
+  --card: #ffffff;
+  --text: #181c25;
+  --muted: #646d7e;
+  --border: #e4e8f0;
+  --accent: #e0243c;
+  --accent-soft: #fff0f2;
+  --ok: #0f9d58;
+  --ok-soft: #e8f7ef;
+  --warn: #d97706;
+  --warn-soft: #fef3c7;
+  --bad: #dc2626;
+  --bad-soft: #fee2e2;
+  --shadow: 0 6px 20px rgba(24, 28, 37, 0.06);
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.55;
+  padding-bottom: 92px;
+}
+.topbar {
+  background: #141821;
+  color: #fff;
+  padding: 20px 28px;
+  border-bottom: 4px solid var(--accent);
+}
+.topbar h1 { margin: 0 0 4px; font-size: 22px; font-weight: 700; }
+.topbar p { margin: 0; color: #b7c0d1; font-size: 13px; }
+.wrap { max-width: 1320px; margin: 22px auto; padding: 0 20px; }
+.toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 12px; padding: 12px 16px; margin-bottom: 18px;
+}
+.pill {
+  display: inline-block; padding: 3px 10px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; background: #eef1f6; color: #364152;
+}
+.pill.ok { background: var(--ok-soft); color: var(--ok); }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pill.bad { background: var(--bad-soft); color: var(--bad); }
+.pill.accent { background: var(--accent-soft); color: var(--accent); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--card); border: 1px solid var(--border);
+  border-radius: 14px; padding: 16px; box-shadow: var(--shadow);
+  display: flex; flex-direction: column; gap: 10px;
+  transition: border-color .15s ease, transform .15s ease;
+}
+.card.state-keep { border-color: var(--ok); box-shadow: 0 8px 24px rgba(15, 157, 88, 0.12); }
+.card.state-cut { opacity: 0.56; border-color: #d1d5db; }
+.card.state-hold { border-color: var(--warn); }
+.btn {
+  border: 1px solid var(--border); background: #fff; color: var(--text);
+  border-radius: 8px; padding: 7px 12px; font-size: 13px; font-weight: 600;
+  cursor: pointer; transition: all .12s ease;
+}
+.btn:hover { border-color: #9aa5b5; }
+.btn.active-keep { background: var(--ok); color: #fff; border-color: var(--ok); }
+.btn.active-cut { background: #4b5563; color: #fff; border-color: #4b5563; }
+.btn.active-hold { background: var(--warn); color: #fff; border-color: var(--warn); }
+.btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn.primary:hover { filter: brightness(0.94); }
+textarea, input[type="text"], select {
+  width: 100%; border: 1px solid var(--border); border-radius: 8px;
+  padding: 8px 10px; font-family: inherit; font-size: 13px; background: #fafbfd;
+}
+textarea:focus, input:focus { outline: 2px solid rgba(224, 36, 60, 0.22); border-color: var(--accent); }
+.sticky-bar {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  background: rgba(20, 24, 33, 0.96); color: #fff;
+  padding: 12px 24px; display: flex; justify-content: space-between; align-items: center;
+  gap: 12px; z-index: 50; border-top: 1px solid #2c3444;
+}
+.modal-backdrop {
+  display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.55);
+  z-index: 99; align-items: center; justify-content: center; padding: 20px;
+}
+.modal-backdrop.open { display: flex; }
+.modal {
+  background: #fff; color: var(--text); border-radius: 14px; max-width: 760px;
+  width: 100%; padding: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+}
+.modal pre, .modal textarea { font-family: Consolas, monospace; font-size: 12px; }
+
+.sc-badge { font-size:12px; font-weight:700; color:var(--accent); }
+.sc-title { font-size:17px; font-weight:700; margin:2px 0; }
+.sc-desc { font-size:13px; color:var(--muted); margin:0 0 4px; }
+.field-lbl { font-size:12px; font-weight:600; color:#374151; margin-bottom:4px; display:block; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <h1>广告创意工作台 · 零门槛场景启动器（离线内网版）</h1>
+  <p>不用记任何命令或术语 · 选一个你现在手里的工作场景，填两行路径，一键复制给 Gemini 或 Codex 对话框即可</p>
+</div>
+<div class="wrap">
+  <div id="grid" class="grid"></div>
+</div>
+
+<div id="toast" style="display:none;position:fixed;top:18px;right:20px;background:#0f9d58;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;font-weight:600;z-index:120;box-shadow:0 8px 24px rgba(0,0,0,0.2);"></div>
+<div id="copy-modal" class="modal-backdrop" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <strong id="modal-title" style="font-size:16px;">复制内容</strong>
+      <button class="btn" onclick="closeModal()">关闭</button>
+    </div>
+    <p id="modal-tip" style="margin:0 0 10px;font-size:13px;color:#646d7e;"></p>
+    <textarea id="modal-text" rows="12" readonly></textarea>
+  </div>
+</div>
+
+<script>
+const SCENARIOS = [{"id": "entry-1", "badge": "入口 1 · 从零破冰", "title": "只有 Brief，帮我找创意方向", "desc": "整理 Brief、官方资料与玩家原声，标出证据缺口，再提炼备选方向。", "fields": [{"key": "brief", "label": "Brief / Q&A 文件路径或粘贴核心需求", "placeholder": "例如：D:\\项目\\需求单brief.xlsx"}, {"key": "extra", "label": "特别要求（可选）", "placeholder": "例如：先给 3 个差异方向，不要写整份方案"}], "template": "请先读取 Creative Toolkit v2 的 ENTRY.md，按【入口 1：空白 Brief 找方向】执行：\n1. 我的 Brief/需求在这里：{brief}\n2. 额外要求：{extra}\n注意：按 L0 整理 intel-brief.md，标注来源和缺口，不读旧案。先给 2–3 个方向，交付前按 L1 复核。"}, {"id": "entry-2", "badge": "入口 2 · 人机协同（最常用）", "title": "我有脑图/大方向，顺着扩写并配真达人", "desc": "锁死我们内部已经拍板的大方向，不另起炉灶！只补可拍画面、台词戏眼，并核验匹配真实达人。", "fields": [{"key": "direction", "label": "脑图文件 / 我们已定的大方向", "placeholder": "例如：D:\\项目\\脑图.md 或 #核心主话题示例#"}, {"key": "kol", "label": "达人推荐表或平台倾向（可选）", "placeholder": "例如：抖音 > B站，参考 达人推荐.xlsx"}], "template": "请先读取 Creative Toolkit v2 的 ENTRY.md，按【入口 2：顺着人的脑图/方向扩写】执行：\n1. 锁死我方已定方向（严禁推翻重来）：{direction}\n2. 达人需求与表格：{kol}\n请只帮我丰富可拍的镜头、台词与节目效果，如有达人候选，调用 creator_qualify.py 辅助筛查，否则先留槽位。"}, {"id": "entry-3", "badge": "入口 3 · 局部精修", "title": "单页 / 单句文案打磨", "desc": "只改指定的某一页或某几句标题，按你想要的火候出 3-5 个变体供挑选，不动其他页面。", "fields": [{"key": "target", "label": "要改的页面/原句", "placeholder": "例如：第 8 页情绪短片页，原句是……"}, {"key": "tone", "label": "想要的质感/方向", "placeholder": "例如：九分克制+一分圈内双关，别提前破梗"}], "template": "请按 Creative Toolkit v2 【入口 3：单页/单句打磨】执行：\n1. 待修改对象：{target}\n2. 我想要的感觉：{tone}\n请只针对这一处出 4 组不同火候的变体供我挑选，不要改动其他已定页面。"}, {"id": "entry-4", "badge": "入口 4 · 直推比稿 PPT", "title": "定稿文案 / 脑图直接排版进公司母版", "desc": "彻底关闭 AI 创意改写！有指定模板时沿用外框和字阶，保留原文并按需写入演讲备注。", "fields": [{"key": "copy", "label": "定稿文案 / 脑图路径", "placeholder": "例如：D:\\项目\\定稿文案.md"}, {"key": "tpl", "label": "公司参考母版 PPTX 路径（可选）", "placeholder": "例如：D:\\项目\\参考母版\\品牌参考模板.pptx"}], "template": "请按 Creative Toolkit v2 【入口 4：脑图/定稿文案直推母版 PPT】执行（创意大脑保持休眠，严禁擅改我方定稿）：\n1. 文案底稿：{copy}\n2. 指定母版（未提供时按内容布局）：{tpl}\n要求：定稿原文保留、可交付的演讲稿写进 Speaker Notes（可用 pptx_template_kit.py set-notes），交付前跑 hygiene_lint.py --pptx-audit。"}, {"id": "entry-5", "badge": "入口 5 · 接管手改", "title": "接管我刚在 PPT/WPS 里手改的新版", "desc": "以你刚保存的最新 PPTX 为唯一事实源，只修改你本轮指定的页面或问题，绝不回退或覆盖你手调的排版。", "fields": [{"key": "pptx", "label": "最新保存的 PPTX 路径", "placeholder": "例如：D:\\项目\\提案_v14_我改过.pptx"}, {"key": "req", "label": "本轮修改要求", "placeholder": "例如：第 6 页补齐达人头像，全篇统一双数字号，末尾加一页话题排期"}], "template": "请按 Creative Toolkit v2 【入口 5：接管人类手改 PPTX 精修】执行：\n1. 最新事实源 PPTX（请以此文件为准，另存新版不要覆盖原件）：{pptx}\n2. 本轮只改：{req}\n改完后请用 pptx_template_kit.py audit-deck 和 hygiene_lint.py --pptx-audit 检查并截图核对。"}, {"id": "tool-cover", "badge": "工具 · 零成本出图", "title": "本地合成达人爆款封面 / 台词切片", "desc": "不花付费生图积分、不传外网：直接拿达人真脸/VUP抠图 + 游戏底图 + 大花字或台词气泡出图。", "fields": [{"key": "assets", "label": "素材目录或人物/底图路径", "placeholder": "例如：D:\\项目\\work\\素材\\"}, {"key": "title", "label": "封面标题或台词文案", "placeholder": "例如：开局立下Flag，不到三分钟直接破防?!"}], "template": "请调用 Workbench 的 cover_compose.py 本地零成本合成封面/切片（不要调用付费生图）：\n1. 素材位置：{assets}\n2. 画面文案：{title}\n合成后请用看图工具回看一遍，确认文字无遮挡、人物无裁脸且比例准确。"}, {"id": "tool-sync", "badge": "同步 · GitHub 更新", "title": "从 GitHub 同步最新工具包（不覆盖我的本机配置）", "desc": "拉取最新创意工具与脚本更新，自动保留你电脑上已登录的浏览器授权、星图会话与私有生图设置。", "fields": [{"key": "repo", "label": "GitHub 仓库 / 分支（可选）", "placeholder": "留空则按当前已绑定仓库与分支更新"}], "template": "请帮我检查并从 GitHub 更新 Creative Toolkit 与 Workbench 工具层：{repo}\n要求：先对比版本差异，绝不覆盖我本机现有的账号、浏览器登录状态和私有配置；更新后跑一次自检并告诉我新增了什么能力。"}];
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function render() {
+  document.getElementById('grid').innerHTML = SCENARIOS.map(sc => `
+    <div class="card">
+      <div class="sc-badge">${escapeHtml(sc.badge)}</div>
+      <h3 class="sc-title">${escapeHtml(sc.title)}</h3>
+      <p class="sc-desc">${escapeHtml(sc.desc)}</p>
+      ${sc.fields.map(f => `
+        <div>
+          <label class="field-lbl">${escapeHtml(f.label)}</label>
+          <input type="text" id="${sc.id}-${f.key}" placeholder="${escapeHtml(f.placeholder)}">
+        </div>
+      `).join('')}
+      <button class="btn primary" style="margin-top:auto;" onclick="buildAndCopy('${sc.id}')">一键生成并复制指令</button>
+    </div>
+  `).join('');
+}
+function buildAndCopy(id) {
+  const sc = SCENARIOS.find(s => s.id === id);
+  let txt = sc.template;
+  sc.fields.forEach(f => {
+    const v = (document.getElementById(`${id}-${f.key}`).value || '').trim() || '（待我在对话框补充）';
+    txt = txt.replace('{' + f.key + '}', () => v);
+  });
+  copyWithFallback(txt, '复制指令发给 Agent');
+}
+
+function copyWithFallback(text, title) {
+  const showModal = (msg) => {
+    document.getElementById('modal-title').textContent = title || '请手动复制下方内容（Ctrl+C）';
+    const box = document.getElementById('modal-text');
+    box.value = text;
+    document.getElementById('copy-modal').classList.add('open');
+    setTimeout(() => { box.focus(); box.select(); }, 50);
+    if (msg) document.getElementById('modal-tip').textContent = msg;
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text).then(() => {
+      toast('已复制到剪贴板，可直接粘贴回 Agent 对话框');
+    }).catch(() => showModal('本地文件权限限制了自动剪贴板，请直接 Ctrl+C 复制：'));
+  } else {
+    showModal('本地离线页面请按 Ctrl+C 复制以下内容并粘贴给你的 Agent：');
+  }
+}
+function toast(msg) {
+  const el = document.getElementById('toast');
+  if (!el) return;
+  el.textContent = msg;
+  el.style.display = 'block';
+  clearTimeout(window.__toastTimer);
+  window.__toastTimer = setTimeout(() => { el.style.display = 'none'; }, 2800);
+}
+function closeModal() {
+  document.getElementById('copy-modal').classList.remove('open');
+}
+
+render();
+</script>
+</body>
+</html>

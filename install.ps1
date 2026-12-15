@@ -11,13 +11,24 @@ $runtimeRoot = Join-Path ([IO.Path]::GetFullPath($InstallRoot)) '0.4.0-dev'
 $InstallRoot = [IO.Path]::GetFullPath($InstallRoot)
 $browserRoot = if ($BrowserCache) { [IO.Path]::GetFullPath($BrowserCache) } else { Join-Path $InstallRoot 'browsers' }
 if (-not [Environment]::Is64BitOperatingSystem) { throw 'This package requires Windows x64.' }
+& (Join-Path $sourceRoot 'tools/verify-creative.ps1') -RuntimeRoot $sourceRoot
 New-Item -ItemType Directory -Path $runtimeRoot -Force | Out-Null
 foreach ($name in @('src','tools','skills','docs','modules')) {
   $from = Join-Path $sourceRoot $name
   $to = Join-Path $runtimeRoot $name
   if ([IO.Path]::GetFullPath($from) -ne [IO.Path]::GetFullPath($to)) {
     New-Item -ItemType Directory -Path $to -Force | Out-Null
-    Get-ChildItem -LiteralPath $from -Force | ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $to -Recurse -Force }
+    Get-ChildItem -LiteralPath $from -Force | ForEach-Object {
+      if ($name -eq 'modules' -and $_.Name -eq 'creative-toolkit') {
+        # Only copy the reviewed files. Project cards and reports stay local.
+        $manifest=Get-Content -LiteralPath (Join-Path $sourceRoot 'tools/creative-toolkit.manifest.json') -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($entry in $manifest.files) {
+          $dest=Join-Path $to ('creative-toolkit/'+$entry.path)
+          New-Item -ItemType Directory -Path (Split-Path $dest) -Force | Out-Null
+          Copy-Item -LiteralPath (Join-Path $_.FullName $entry.path) -Destination $dest -Force
+        }
+      } else { Copy-Item -LiteralPath $_.FullName -Destination $to -Recurse -Force }
+    }
   }
 }
 foreach ($name in @('package.json','package-lock.json','PROVENANCE.json','README.md','验收说明.md')) {

@@ -4,6 +4,8 @@
 
 0.4.0-dev 为完整工作流预览版，新增星图/B站取材、真实主页截图与按需裁切、固定依赖自动安装、浏览器首次授权引导，以及Monet私有模块登记和生图台账。详见[预览版状态](docs/VERSION-0.4.0-dev.md)。客户机业务验收仍待执行，不能将本版称为完整迁移已通过。
 
+**2026-12-15 团队预览**　[创意副手 2.0](modules/creative-toolkit/ENTRY.md) 支持从 Brief 调研到手改稿精修的五个入口。可用自然语言指定任务，也可打开[离线启动器](modules/creative-toolkit/studio-launcher.html)复制指令。12 张匿名案例卡只在明确需要时查询。前期情报、真实改稿差异和私有卡片保留在各自项目目录。
+
 **2026-11-09 团队试用：** 本版纳入达人取材和后台截图修正，并附带已授权私有适配可调用的[单参考入口](docs/SINGLE_REFERENCE.md)。安装、版本固定、更新与问题回传见[团队试用指引](docs/TEAM_PILOT.md)。完整场景由代表机验收。
 
 **先直观看看这次更新：** [下载客户介绍 HTML](https://github.com/vkai4323-byte/PPT-work-TOOLs/raw/refs/heads/codex/workflow-preview-20261102/docs/workbench-update-guide.html)，保存后用浏览器打开。包含可点击流程、6个使用场景、一键复制话术，以及预览版与正式验收的说明；单文件可离线阅读。

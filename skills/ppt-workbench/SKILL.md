@@ -1,6 +1,6 @@
 ---
 name: ppt-workbench
-description: 制作和多轮精修提案 PPT：新建使用 HTML deck 实测导出，已有或用户手改 PPTX 接管最新版并按范围修改；支持参考模板、批注、素材布图计划、版本保护和跨聊天接续。
+description: 广告比稿 Brief 调研、创意方向与提案文案打磨，制作和多轮精修提案 PPT：新建使用 HTML deck 实测导出，已有或用户手改 PPTX 接管最新版并按范围修改；支持参考模板、批注、素材布图计划、版本保护和跨聊天接续。
 ---
 
 # PPT Workbench
@@ -8,6 +8,8 @@ description: 制作和多轮精修提案 PPT：新建使用 HTML deck 实测导�
 使用本机 ppt_workbench MCP。新建/继续 HTML deck 用 deck_*；用户提供或手改 PPTX 用 pptx_*，先读 [原生 PPTX 精修](references/native-pptx-workflow.md)。首次 deck 制作或环境异常运行 deck_doctor。MCP 尚未加载时使用安装后的 scripts/run.ps1 或 scripts/run.mjs；不能假装工具已经执行。
 
 ## 当前任务与依据
+
+广告比稿需要从 Brief 找方向、扩写脑图、打磨提案或审查创意时，先读本技能旁的 `runtime.json`，以 `root` 定位 `modules/creative-toolkit/ENTRY.md`。直接在源码或其他宿主中使用时，从 Workbench 根目录定位同一文件。按当前材料选入口，只读相应手册。纯文案任务无需启动 PPT 引擎。已给方向直接续写，机械修改、指定模板落版和手改 PPTX 精修沿用下面的版本与范围规则，不额外发散或检索。
 
 制作或修改达人视频封面时，读取本运行时skills/workbench-creators/references/cover-generation.md和docs/CUSTOMER_COVER_REPAIR.md。PPT页标题/说明可编辑，不等于封面花字也默认叠加；封面内标题默认字图一体生成，实际检查供应商原图。要求采用的人物/角色必须实际传参考像素；只审看图片、文字描述或无脸视角不是替代。当前文生图入口不支持传参考，须落实真实适配，不能把泛用“少字/无字素材”建议套给完整封面。
 

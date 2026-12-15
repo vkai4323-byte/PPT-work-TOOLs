@@ -20,7 +20,14 @@ function add(rel) {
   zip.file(prefix+name,data);files.push({path:name,bytes:data.length,sha256:crypto.createHash('sha256').update(data).digest('hex')});
 }
 for(const name of ['src','tools','skills','modules','examples','docs','AGENTS.md','.gitignore','.gitattributes','package.json','package-lock.json','PROVENANCE.json','README.md','验收说明.md','install.ps1','install.cmd','verify.ps1','uninstall.ps1']) add(name);
-for(const name of fs.readdirSync(path.join(root,'tests')).filter(n=>n.endsWith('.test.mjs')||n==='test_upgrade_tools.py')) add(path.join('tests',name));
+for(const name of fs.readdirSync(path.join(root,'tests')).filter(n=>n.endsWith('.test.mjs')||n==='test_upgrade_tools.py'||n==='test_creative_toolkit.py')) add(path.join('tests',name));
+// Never publish local project cards, review reports or unreviewed replacements.
+const creativePrefix='modules/creative-toolkit/';
+const reviewed=JSON.parse(fs.readFileSync(path.join(root,'tools/creative-toolkit.manifest.json'),'utf8')).files;
+const packaged=files.filter(f=>f.path.startsWith(creativePrefix));
+const approved=new Map(reviewed.map(f=>[creativePrefix+f.path,f.sha256]));
+if (!approved.has(creativePrefix+'ENTRY.md') || approved.size!==reviewed.length || packaged.length!==approved.size ||
+    packaged.some(f=>approved.get(f.path)!==f.sha256)) throw new Error('Creative toolkit differs from reviewed manifest.');
 zip.file(prefix+'FILES.sha256.json',JSON.stringify(files,null,2)+'\n');
 fs.writeFileSync(path.join(root,'FILES.sha256.json'),JSON.stringify(files,null,2)+'\n');
 fs.mkdirSync(path.dirname(output),{recursive:true});

@@ -1,0 +1,259 @@
+{
+  "version": 1,
+  "total_cards": 12,
+  "cards": [
+    {
+      "id": "anti-plastic-column-and-fake-script",
+      "file": "cards/anti-plastic-column-and-fake-script.json",
+      "project": "匿名案例沉淀｜活动命名与真实生态脚本",
+      "card_type": "anti_pattern",
+      "genre_tags": [
+        "通用",
+        "活动企划",
+        "抖音",
+        "B站"
+      ],
+      "stage_tags": [
+        "创意发散",
+        "脚本执行"
+      ],
+      "tone_tags": [
+        "真实生态",
+        "去塑料感",
+        "去强行剧本"
+      ],
+      "summary": "塑料栏目名自带浓重乙方自嗨感；只设计“第一步触发机制”而不强行规定路人怎么演，才能保住内容真实性。"
+    },
+    {
+      "id": "crossover-home-turf-analogy",
+      "file": "cards/crossover-home-turf-analogy.json",
+      "project": "匿名案例沉淀｜国民 IP 转型 3A 潜行跨界背书",
+      "card_type": "case",
+      "genre_tags": [
+        "跨界破圈",
+        "体育名嘴",
+        "长视频",
+        "IP转型"
+      ],
+      "stage_tags": [
+        "品牌升维",
+        "转型背书"
+      ],
+      "tone_tags": [
+        "降维类比",
+        "名嘴主场",
+        "宏大叙事"
+      ],
+      "summary": "借跨界 KOL 的既有心智资产降维解读陌生概念；一旦逼外行念游戏说明书，人设和可信度立刻双输。"
+    },
+    {
+      "id": "merge-same-mood-and-budget-anchor",
+      "file": "cards/merge-same-mood-and-budget-anchor.json",
+      "project": "匿名案例沉淀｜多页结构重组与预算控盘",
+      "card_type": "diff",
+      "genre_tags": [
+        "重度游戏",
+        "预算分配",
+        "群像页"
+      ],
+      "stage_tags": [
+        "整案结构",
+        "控成本"
+      ],
+      "tone_tags": [
+        "叙事紧凑",
+        "预算可控"
+      ],
+      "summary": "每多出 1 页就应该多 1 种全新的情绪节奏或玩法视角；用概念占位保护总预算，避免客户当场算总账穿帮。"
+    },
+    {
+      "id": "mood-hook-over-feature-list",
+      "file": "cards/mood-hook-over-feature-list.json",
+      "project": "匿名案例沉淀｜多玩法射击 & 换装向新品破圈",
+      "card_type": "case",
+      "genre_tags": [
+        "多玩法融合",
+        "女性向换装",
+        "公测破圈"
+      ],
+      "stage_tags": [
+        "核心命题",
+        "大众破圈"
+      ],
+      "tone_tags": [
+        "社会情绪",
+        "体感反推",
+        "高记忆度"
+      ],
+      "summary": "大众不关心机制说明书；用熟知社会情绪作引线，反推出游戏独有的第一体感，才能跨出核心圈。"
+    },
+    {
+      "id": "native-slang-song-adaptation",
+      "file": "cards/native-slang-song-adaptation.json",
+      "project": "匿名案例沉淀｜撤离射击 & 动作竞技热歌改编",
+      "card_type": "case",
+      "genre_tags": [
+        "撤离射击",
+        "动作竞技",
+        "音乐改编"
+      ],
+      "stage_tags": [
+        "节点营销",
+        "音乐二创"
+      ],
+      "tone_tags": [
+        "热歌二创",
+        "玩家黑话",
+        "态度硬核"
+      ],
+      "summary": "只有“歌曲原意 = 游戏核心爽点”时二创才有灵气；硬靠生僻谐音只会显得土味拼凑。"
+    },
+    {
+      "id": "poetic-metaphor-with-unbroken-pun",
+      "file": "cards/poetic-metaphor-with-unbroken-pun.json",
+      "project": "匿名案例沉淀｜切片短剧文案多轮打磨",
+      "card_type": "diff",
+      "genre_tags": [
+        "硬核游戏",
+        "抖音切片",
+        "情绪共鸣"
+      ],
+      "stage_tags": [
+        "上屏文案",
+        "单句精修"
+      ],
+      "tone_tags": [
+        "反差情绪",
+        "圈内黑话",
+        "不破梗"
+      ],
+      "summary": "表面读像克制独白，真玩家秒懂背后游戏梗；把笑点藏在黑话里而不解释破梗，才产生转发欲望。"
+    },
+    {
+      "id": "real-duo-chemistry-over-forced-cp",
+      "file": "cards/real-duo-chemistry-over-forced-cp.json",
+      "project": "匿名案例沉淀｜多端社交派对 & 双人开黑向过稿标杆",
+      "card_type": "case",
+      "genre_tags": [
+        "合家欢",
+        "组队开黑",
+        "抖音",
+        "B站"
+      ],
+      "stage_tags": [
+        "达人搭配",
+        "联投设计"
+      ],
+      "tone_tags": [
+        "真哥们互坑",
+        "熟人反应",
+        "去剧本化"
+      ],
+      "summary": "熟人之间一个眼神和拆台就已经自带梗，绝不靠硬凑虚假人设来制造化学反应。"
+    },
+    {
+      "id": "slide-declutter-remove-redundant-pills",
+      "file": "cards/slide-declutter-remove-redundant-pills.json",
+      "project": "匿名案例沉淀｜电影感剧照分页视觉减法",
+      "card_type": "diff",
+      "genre_tags": [
+        "剧情向",
+        "短视频切片",
+        "电影感"
+      ],
+      "stage_tags": [
+        "PPT排版",
+        "单页精修"
+      ],
+      "tone_tags": [
+        "极简",
+        "视觉优先",
+        "去标签噪点"
+      ],
+      "summary": "当画面剧照和台词本身已经具备情绪冲击力时，一切多余红标签与小帽子都在抢视觉焦点。"
+    },
+    {
+      "id": "slide-vs-speaker-notes-separation",
+      "file": "cards/slide-vs-speaker-notes-separation.json",
+      "project": "匿名案例沉淀｜上屏正文与 Speaker Notes 分离",
+      "card_type": "diff",
+      "genre_tags": [
+        "全品类",
+        "PPT交付",
+        "演讲备注"
+      ],
+      "stage_tags": [
+        "终稿交付",
+        "Notes补全"
+      ],
+      "tone_tags": [
+        "上屏松弛",
+        "台账闭环"
+      ],
+      "summary": "让老板抬头一眼抓住爽点，让主讲人在备注区手里有词、台下有据；两套文字分开各司其职。"
+    },
+    {
+      "id": "three-way-brief-diagnosis",
+      "file": "cards/three-way-brief-diagnosis.json",
+      "project": "匿名案例沉淀｜动作竞技周年庆 & 大节点营销",
+      "card_type": "case",
+      "genre_tags": [
+        "动作竞技",
+        "周年庆",
+        "节日节点"
+      ],
+      "stage_tags": [
+        "策略起手",
+        "节点破题"
+      ],
+      "tone_tags": [
+        "阵营群像",
+        "节点狂欢",
+        "非苦情"
+      ],
+      "summary": "节庆或周年大节点用户要的是排面、共庆与福利爽感，强塞“挨骂→自证”只会破坏节日氛围。"
+    },
+    {
+      "id": "visible-reaction-over-jargon-report",
+      "file": "cards/visible-reaction-over-jargon-report.json",
+      "project": "匿名案例沉淀｜多版本人机协同版式演进",
+      "card_type": "diff",
+      "genre_tags": [
+        "硬核玩法",
+        "通用提案",
+        "情绪洞察"
+      ],
+      "stage_tags": [
+        "策略页",
+        "视觉减负"
+      ],
+      "tone_tags": [
+        "克制真实",
+        "去报告腔",
+        "动作可视化"
+      ],
+      "summary": "人类客户看一眼 4 张真脸反应就能共情；文字越像心理学分析报告，在演讲场景里越没人看。"
+    },
+    {
+      "id": "vup-frameless-cutout-and-guild-arc",
+      "file": "cards/vup-frameless-cutout-and-guild-arc.json",
+      "project": "匿名案例沉淀｜虚拟主播矩阵页版式重构",
+      "card_type": "case",
+      "genre_tags": [
+        "开放世界",
+        "二次元",
+        "VUP矩阵"
+      ],
+      "stage_tags": [
+        "PPT排版",
+        "VUP分页"
+      ],
+      "tone_tags": [
+        "群像",
+        "视觉通透",
+        "帮会叙事"
+      ],
+      "summary": "虚拟主播的核心资产是全身/半身立绘识别度；去掉死框线释放二次元立绘表现力，再用“公会/熟人局”把散点连成连续剧。"
+    }
+  ]
+}

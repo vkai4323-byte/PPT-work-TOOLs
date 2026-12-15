@@ -136,7 +136,7 @@ class TestUpgradeTools(unittest.TestCase):
             in_pptx = td_p / "in.pptx"
             out_pptx = td_p / "out.pptx"
 
-            env = {**os.environ, "OFFICECLI_NO_AUTO_RESIDENT": "1"}
+            env = {**os.environ, "OFFICECLI_SKIP_UPDATE": "1", "OFFICECLI_NO_AUTO_INSTALL": "1", "OFFICECLI_NO_AUTO_RESIDENT": "1"}
             for command in (
                 ["create", str(in_pptx)],
                 ["add", str(in_pptx), "/", "--type", "slide"],

@@ -1,5 +1,6 @@
 param([Parameter(Mandatory=$true)][string]$RuntimeRoot, [Parameter(Mandatory=$true)][string]$UserHome)
 $ErrorActionPreference='Stop'
+& (Join-Path $PSScriptRoot 'verify-creative.ps1') -RuntimeRoot $RuntimeRoot
 $moduleRoot=Join-Path $RuntimeRoot 'modules/creator-workflow'
 $python=Join-Path $RuntimeRoot 'workflow-python/Scripts/python.exe'
 if (-not (Test-Path -LiteralPath $python)) { throw 'Workflow Python missing.' }

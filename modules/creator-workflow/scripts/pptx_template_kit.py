@@ -335,7 +335,7 @@ def set_notes(in_pptx: Path, notes_map: Dict[int, str], out_pptx: Path, officecl
         result = subprocess.run(
             [officecli or _officecli_path(), "batch", str(staged), "--input", str(spec), "--json"],
             capture_output=True, encoding="utf-8", timeout=180, check=True,
-            env={**os.environ, "OFFICECLI_NO_AUTO_RESIDENT": "1", "OFFICECLI_RESIDENT_FLUSH": "each"},
+            env={**os.environ, "OFFICECLI_SKIP_UPDATE": "1", "OFFICECLI_NO_AUTO_INSTALL": "1", "OFFICECLI_NO_AUTO_RESIDENT": "1", "OFFICECLI_RESIDENT_FLUSH": "each"},
         )
         report = json.loads(result.stdout)
         if not report.get("success") or report.get("data", {}).get("summary", {}).get("succeeded") != len(commands):
@@ -360,6 +360,13 @@ def set_notes(in_pptx: Path, notes_map: Dict[int, str], out_pptx: Path, officecl
     }
 
 
+# Project-specific prohibitions stay independent of these default copy checks.
+LEAK_PATTERNS = [
+    ("ERROR", "内部制作参数或对标词上屏", r"对标(?:竞品|[\u4e00-\u9fff]{2,6}(?:视觉|风格|画风))|极细(?:纯白)?宋体|冷调慢放|青灰冷调"),
+    ("WARN", "上屏出现公关夸大黑话（建议删减或改写为平实人话）", r"圈层破壁|声量破圈|层层引爆|大头部|顶级.{0,6}时刻"),
+]
+
+
 def audit_deck(pptx_path: Path, forbidden_text: tuple[str, ...] = ()) -> Dict[str, Any]:
     issues: List[Dict[str, Any]] = []
     font_counter: Counter = Counter()
@@ -376,6 +383,9 @@ def audit_deck(pptx_path: Path, forbidden_text: tuple[str, ...] = ()) -> Dict[st
                 txt = "".join(x.text or "" for x in para.iter(f"{A_NS}t")).strip()
                 if not txt:
                     continue
+                for level, message, pattern in LEAK_PATTERNS:
+                    if re.search(pattern, txt):
+                        issues.append({"level": level, "page": page_num, "message": message})
                 for term in forbidden_text:
                     if term.strip() and term.casefold() in txt.casefold():
                         issues.append({"level": "ERROR", "page": page_num, "message": f"命中本项目禁上屏文字：{term}"})

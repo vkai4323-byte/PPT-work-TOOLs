@@ -199,7 +199,7 @@ async function batch({projectPath,revisionId,batchFile,expectedWorkingHash,offic
   if(hash(bytes)!==expectedWorkingHash)throw new Error('工作稿变化，请重新 inspect。');
   if(fs.existsSync(path.join(path.dirname(file),'~$'+path.basename(file))))throw new Error('工作稿被 Office 锁定，请使用已保存副本。');
   const backup=safe(root,'work/'+revisionId+'-before-'+stamp()+'.pptx');fs.writeFileSync(backup,bytes,{flag:'wx'});
-  const run=args=>{const r=spawnSync(officecli,args,{encoding:'utf8',windowsHide:true,timeout:180000,maxBuffer:8*1024*1024,env:{...process.env,OFFICECLI_RESIDENT_FLUSH:'each',OFFICECLI_NO_AUTO_RESIDENT:'1'}});return {ok:!r.error&&r.status===0,exitCode:r.status,error:r.error?.message,stdout:r.stdout,stderr:r.stderr};};
+  const run=args=>{const r=spawnSync(officecli,args,{encoding:'utf8',windowsHide:true,timeout:180000,maxBuffer:8*1024*1024,env:{...process.env,OFFICECLI_RESIDENT_FLUSH:'each',OFFICECLI_SKIP_UPDATE:'1',OFFICECLI_NO_AUTO_INSTALL:'1',OFFICECLI_NO_AUTO_RESIDENT:'1'}});return {ok:!r.error&&r.status===0,exitCode:r.status,error:r.error?.message,stdout:r.stdout,stderr:r.stderr};};
   const result=run(['batch',file,'--input',batchFile,'--json']);return {ok:result.ok,workingFile:file,workingHash:hash(fs.readFileSync(file)),backup,result,next:'review candidate before commit; batch success is not visual validation',modelImageInputs:0};
 }
 async function locked(args,fn){if(!args.projectPath)return fn(args);const {root}=load(args.projectPath),release=projectLock(root);try{return await fn(args);}finally{release();}}

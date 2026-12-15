@@ -1,0 +1,93 @@
+{
+  "schema": 1,
+  "files": [
+    {
+      "path": "ENTRY.md",
+      "sha256": "9278ef84a386083f6de8f880dd6c8c83b7259aae938d2695f011590a117f87bb"
+    },
+    {
+      "path": "playbooks/L0-research-and-intel.md",
+      "sha256": "d6fc7ce4b8117fd44fe3ee1d270d7e3801d3f9230961737297c3486db611fcdd"
+    },
+    {
+      "path": "playbooks/L1-hygiene-and-facts.md",
+      "sha256": "c8e78583562487c24d4444069c3a05d66c485c534a6f389588bdbd63f35f47a3"
+    },
+    {
+      "path": "playbooks/L2-pitch-stress-test.md",
+      "sha256": "c0686bc9f274c7d5f32df64ded2e47b5713aa31f04b8e4ad95886e7f7646f788"
+    },
+    {
+      "path": "playbooks/L3-project-capsule-template.md",
+      "sha256": "ff535c10b7411a2e9244ce824fb7d5516c5a7d88f7313316c18351e1dc8a86b3"
+    },
+    {
+      "path": "studio-launcher.html",
+      "sha256": "89ba47cec5dba64dc3936fd14430d500bef8028e16c0b66233967a0696d374b5"
+    },
+    {
+      "path": "tools/hygiene_lint.py",
+      "sha256": "0e41dc433da7604c5c641bc7f26568a462a3e45967a60627f919ed4000164176"
+    },
+    {
+      "path": "tools/render_board.py",
+      "sha256": "a336434671ceb7e203dc7f6d86da2f783d31d89871fc3665ed893811d922e7cb"
+    },
+    {
+      "path": "tools/taste_flywheel.py",
+      "sha256": "f9147df2318f65dd62dc252d07677ee104b2a2c8df303495dfb90415e56489a3"
+    },
+    {
+      "path": "taste-bank/index.json",
+      "sha256": "40ce235e1e0251f736bd5fe49d2aec0d702b1bfb39ec707a106c9f4d522b3bc1"
+    },
+    {
+      "path": "taste-bank/cards/anti-plastic-column-and-fake-script.json",
+      "sha256": "0787f046f877bd14da5cb55254e610158fe9a440bd8b8241b80aaa08ad077b60"
+    },
+    {
+      "path": "taste-bank/cards/crossover-home-turf-analogy.json",
+      "sha256": "94d255db59350a2a0fa620769daddcf7345308f8e09a40cea0be764422a64a5b"
+    },
+    {
+      "path": "taste-bank/cards/merge-same-mood-and-budget-anchor.json",
+      "sha256": "2f03d63ac515b12780d9a36773da4ec820a4881b5aa452c6a9c9c50135c8d590"
+    },
+    {
+      "path": "taste-bank/cards/mood-hook-over-feature-list.json",
+      "sha256": "7deb6a7a2edb87b55eebfd004c740dc9331212c7b20b077f4e4b2f9d45e32e12"
+    },
+    {
+      "path": "taste-bank/cards/native-slang-song-adaptation.json",
+      "sha256": "091a8994ff6f84911f89ff5059809d5f5a78ffab3034acc11cb33b2f588e6c53"
+    },
+    {
+      "path": "taste-bank/cards/poetic-metaphor-with-unbroken-pun.json",
+      "sha256": "a84a653323aebc10aafba25a3d775a596b2d08c2e5d7aa4aca288739dc3b3658"
+    },
+    {
+      "path": "taste-bank/cards/real-duo-chemistry-over-forced-cp.json",
+      "sha256": "30f6eccb9009ce9cf055ad40de340320ec7cc188ff9526c853f2950d8dd288ae"
+    },
+    {
+      "path": "taste-bank/cards/slide-declutter-remove-redundant-pills.json",
+      "sha256": "c16218f6e5569d937bc05feacebcb353363e7b1851d84e0b1f3c47f8be4a190f"
+    },
+    {
+      "path": "taste-bank/cards/slide-vs-speaker-notes-separation.json",
+      "sha256": "33d9e04da5d26b8eb036a504c3f2087560a4826e838e96f49bbbc223931bd31b"
+    },
+    {
+      "path": "taste-bank/cards/three-way-brief-diagnosis.json",
+      "sha256": "e02f65e28af97a8c29021d3898786429a8dc120dcadddc7d3367b476e0d32500"
+    },
+    {
+      "path": "taste-bank/cards/visible-reaction-over-jargon-report.json",
+      "sha256": "f79f39d8182d4c0db54b953e608f4418be38dd8430858382ef37afe1982c6f17"
+    },
+    {
+      "path": "taste-bank/cards/vup-frameless-cutout-and-guild-arc.json",
+      "sha256": "3eeee329cfdc8153a014cd24a9d816c2d1a51c40911f6e3c69da4f5c087a0849"
+    }
+  ]
+}

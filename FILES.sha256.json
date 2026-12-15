@@ -26,8 +26,8 @@
   },
   {
     "path": "src/native-pptx.mjs",
-    "bytes": 21338,
-    "sha256": "201aaec0d86dde1af789491ea33b6e5d5f8042a28de1b4d119f2b1afd99d1354"
+    "bytes": 21394,
+    "sha256": "aa12f1dae2f178e17fd2b9c1fc3aec5d4e136c12c302fc85d8a08315f09dcba9"
   },
   {
     "path": "src/placement-plan.mjs",
@@ -68,6 +68,11 @@
     "path": "tools/configure.mjs",
     "bytes": 4749,
     "sha256": "cf93e6e9ff7c35f3fe50362372c73ed62eba503e8852125892a7f9e3ba5d63cd"
+  },
+  {
+    "path": "tools/creative-toolkit.manifest.json",
+    "bytes": 3442,
+    "sha256": "ac606514c26c126a98f2d98899978ab6fffee2140936d40daebdaeb357f9c954"
   },
   {
     "path": "tools/deck-dialect-parity.mjs",
@@ -111,8 +116,8 @@
   },
   {
     "path": "tools/package.mjs",
-    "bytes": 3118,
-    "sha256": "ee5ce1c875a8c75ce4e31065dae999e479f2a361f1a56c6d3e070887630b97f6"
+    "bytes": 3778,
+    "sha256": "61684e843c72723b4923e77dd636b5d9efb7ac02cf8b8fe48ba4ce2791871d6b"
   },
   {
     "path": "tools/smoke.mjs",
@@ -123,6 +128,11 @@
     "path": "tools/unconfigure.mjs",
     "bytes": 2430,
     "sha256": "f36bb23e15b69a7d26dce07660f9eb6354e6aeb92f212ceb3c9acd1843706df3"
+  },
+  {
+    "path": "tools/verify-creative.ps1",
+    "bytes": 879,
+    "sha256": "437a3399367c4a6d74e9b293f0a8559cba51327d87928a720fd5e99dce9b83a5"
   },
   {
     "path": "tools/verify-generation.ps1",
@@ -136,8 +146,8 @@
   },
   {
     "path": "tools/verify-workflow.ps1",
-    "bytes": 2409,
-    "sha256": "26168a768acc6ea1a5fc822ca3e0a65005b829e5e86443ee0a2c88ae66c4097e"
+    "bytes": 2485,
+    "sha256": "3dec7c5d6163f102298e487a9ad8cf98565f88ef598722090d1b279d5f69f3a0"
   },
   {
     "path": "tools/workflow_doctor.py",
@@ -146,8 +156,8 @@
   },
   {
     "path": "skills/ppt-workbench/SKILL.md",
-    "bytes": 8505,
-    "sha256": "867dd79af97a78f2ef0978a5b037251341ddfb979fdb951ece3734daddb004c4"
+    "bytes": 9079,
+    "sha256": "647b722f43df4b54b034c5479fb89ab6385a2c77891df6b523130141cdba646a"
   },
   {
     "path": "skills/ppt-workbench/agents/openai.yaml",
@@ -166,8 +176,8 @@
   },
   {
     "path": "skills/ppt-workbench/references/design-workflow.md",
-    "bytes": 11337,
-    "sha256": "fec58118b371413a736f493666c5ff76d698dbb4e96d7a77f036a809e95ba23d"
+    "bytes": 14212,
+    "sha256": "898e4f5e4414372ed05b775453b8ea8cb3d54259ff0b383bec4daa7a96dcdd00"
   },
   {
     "path": "skills/ppt-workbench/references/dialect.md",
@@ -176,8 +186,8 @@
   },
   {
     "path": "skills/ppt-workbench/references/native-pptx-workflow.md",
-    "bytes": 11322,
-    "sha256": "31308f4ceb92ec67eff7fd7f945ee472e96d8d9da034616e4db7ca4d9756926c"
+    "bytes": 11414,
+    "sha256": "71da2efa35762be6ceed165a8ad1fdb5d92152f08c66906d86c1a89fd194ccf9"
   },
   {
     "path": "skills/ppt-workbench/references/project-operations.md",
@@ -186,8 +196,8 @@
   },
   {
     "path": "skills/ppt-workbench/references/proposal-writing.md",
-    "bytes": 4330,
-    "sha256": "0b3130b778ffd414fa59069f9ff25af609b54775e0fac7062666d89fcb9da8af"
+    "bytes": 4715,
+    "sha256": "47cde4fdfc132adf66687488a0079a1ffab99502f3661e26393daac77ca54bf1"
   },
   {
     "path": "skills/ppt-workbench/references/rebuild-routing.md",
@@ -235,6 +245,116 @@
     "sha256": "1ad4db4c8acfb5519f6ae97da5128d08216aba24ec7c9585cb0574348138da87"
   },
   {
+    "path": "modules/creative-toolkit/ENTRY.md",
+    "bytes": 9357,
+    "sha256": "9278ef84a386083f6de8f880dd6c8c83b7259aae938d2695f011590a117f87bb"
+  },
+  {
+    "path": "modules/creative-toolkit/playbooks/L0-research-and-intel.md",
+    "bytes": 5856,
+    "sha256": "d6fc7ce4b8117fd44fe3ee1d270d7e3801d3f9230961737297c3486db611fcdd"
+  },
+  {
+    "path": "modules/creative-toolkit/playbooks/L1-hygiene-and-facts.md",
+    "bytes": 4578,
+    "sha256": "c8e78583562487c24d4444069c3a05d66c485c534a6f389588bdbd63f35f47a3"
+  },
+  {
+    "path": "modules/creative-toolkit/playbooks/L2-pitch-stress-test.md",
+    "bytes": 5008,
+    "sha256": "c0686bc9f274c7d5f32df64ded2e47b5713aa31f04b8e4ad95886e7f7646f788"
+  },
+  {
+    "path": "modules/creative-toolkit/playbooks/L3-project-capsule-template.md",
+    "bytes": 1611,
+    "sha256": "ff535c10b7411a2e9244ce824fb7d5516c5a7d88f7313316c18351e1dc8a86b3"
+  },
+  {
+    "path": "modules/creative-toolkit/studio-launcher.html",
+    "bytes": 13663,
+    "sha256": "89ba47cec5dba64dc3936fd14430d500bef8028e16c0b66233967a0696d374b5"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/anti-plastic-column-and-fake-script.json",
+    "bytes": 1164,
+    "sha256": "0787f046f877bd14da5cb55254e610158fe9a440bd8b8241b80aaa08ad077b60"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/crossover-home-turf-analogy.json",
+    "bytes": 1041,
+    "sha256": "94d255db59350a2a0fa620769daddcf7345308f8e09a40cea0be764422a64a5b"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/merge-same-mood-and-budget-anchor.json",
+    "bytes": 1084,
+    "sha256": "2f03d63ac515b12780d9a36773da4ec820a4881b5aa452c6a9c9c50135c8d590"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/mood-hook-over-feature-list.json",
+    "bytes": 1049,
+    "sha256": "7deb6a7a2edb87b55eebfd004c740dc9331212c7b20b077f4e4b2f9d45e32e12"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/native-slang-song-adaptation.json",
+    "bytes": 1027,
+    "sha256": "091a8994ff6f84911f89ff5059809d5f5a78ffab3034acc11cb33b2f588e6c53"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/poetic-metaphor-with-unbroken-pun.json",
+    "bytes": 1103,
+    "sha256": "a84a653323aebc10aafba25a3d775a596b2d08c2e5d7aa4aca288739dc3b3658"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/real-duo-chemistry-over-forced-cp.json",
+    "bytes": 981,
+    "sha256": "30f6eccb9009ce9cf055ad40de340320ec7cc188ff9526c853f2950d8dd288ae"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/slide-declutter-remove-redundant-pills.json",
+    "bytes": 1036,
+    "sha256": "c16218f6e5569d937bc05feacebcb353363e7b1851d84e0b1f3c47f8be4a190f"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/slide-vs-speaker-notes-separation.json",
+    "bytes": 1030,
+    "sha256": "33d9e04da5d26b8eb036a504c3f2087560a4826e838e96f49bbbc223931bd31b"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/three-way-brief-diagnosis.json",
+    "bytes": 1006,
+    "sha256": "e02f65e28af97a8c29021d3898786429a8dc120dcadddc7d3367b476e0d32500"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/visible-reaction-over-jargon-report.json",
+    "bytes": 1018,
+    "sha256": "f79f39d8182d4c0db54b953e608f4418be38dd8430858382ef37afe1982c6f17"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/cards/vup-frameless-cutout-and-guild-arc.json",
+    "bytes": 1125,
+    "sha256": "3eeee329cfdc8153a014cd24a9d816c2d1a51c40911f6e3c69da4f5c087a0849"
+  },
+  {
+    "path": "modules/creative-toolkit/taste-bank/index.json",
+    "bytes": 8151,
+    "sha256": "40ce235e1e0251f736bd5fe49d2aec0d702b1bfb39ec707a106c9f4d522b3bc1"
+  },
+  {
+    "path": "modules/creative-toolkit/tools/hygiene_lint.py",
+    "bytes": 23494,
+    "sha256": "0e41dc433da7604c5c641bc7f26568a462a3e45967a60627f919ed4000164176"
+  },
+  {
+    "path": "modules/creative-toolkit/tools/render_board.py",
+    "bytes": 37440,
+    "sha256": "a336434671ceb7e203dc7f6d86da2f783d31d89871fc3665ed893811d922e7cb"
+  },
+  {
+    "path": "modules/creative-toolkit/tools/taste_flywheel.py",
+    "bytes": 18297,
+    "sha256": "f9147df2318f65dd62dc252d07677ee104b2a2c8df303495dfb90415e56489a3"
+  },
+  {
     "path": "modules/creator-workflow/build-requirements.lock",
     "bytes": 191,
     "sha256": "83f111e093bad00e18d8ee645a55359e4a3b9ea26a1b2d8b91776712a0db30fb"
@@ -247,7 +367,7 @@
   {
     "path": "modules/creator-workflow/manifest.json",
     "bytes": 5511,
-    "sha256": "84b260bab8c1b4734290ae79b17481d5ddedd63126dfb59612f3201d92a56051"
+    "sha256": "1d5ef6d50a4a7f14d4155bfa9937cce381d72c01a48cf8053300c438f895b741"
   },
   {
     "path": "modules/creator-workflow/requirements-pypi-win-py313.lock",
@@ -291,8 +411,8 @@
   },
   {
     "path": "modules/creator-workflow/scripts/pptx_template_kit.py",
-    "bytes": 21866,
-    "sha256": "26a67d97cd35e967b669fe31047a35cf866d397d21fb6c5f99557421a24a148b"
+    "bytes": 22578,
+    "sha256": "cc0e751d1d2f72ffe49001361196efb4f5a79de5e700ec953a9eb63c2534321d"
   },
   {
     "path": "modules/creator-workflow/scripts/xingtu_initialize.py",
@@ -526,8 +646,8 @@
   },
   {
     "path": "docs/INSTALL_FOR_AGENT.md",
-    "bytes": 4013,
-    "sha256": "8030142add7b9435ee690d6ced76c5147e614a3bde8dc94be30cd279038a8938"
+    "bytes": 4441,
+    "sha256": "29386176b1a3dfcc54e29defa3c5c9abff2402f7be47957ab59d4feb59ecc140"
   },
   {
     "path": "docs/INSTALL_FOR_CODEX.md",
@@ -621,8 +741,8 @@
   },
   {
     "path": "README.md",
-    "bytes": 13576,
-    "sha256": "940dbf8703ef7faa7832dec8e0de4d71d4c38073b44b06f2e5b360f31990378c"
+    "bytes": 13973,
+    "sha256": "8e3ef30f0e47fa54f64fac2f762c1151bf55954495bdc504d5075bb2aa6efa9c"
   },
   {
     "path": "验收说明.md",
@@ -631,8 +751,8 @@
   },
   {
     "path": "install.ps1",
-    "bytes": 5941,
-    "sha256": "00cc14d446c6dd9a65693ad5b2d23c5a1f8a90983734ddf4d11af93706b123c0"
+    "bytes": 6630,
+    "sha256": "0c8cb93a0d64e2640126d6e1d33cf9c6fb93a26d58c961a47053c915724239ea"
   },
   {
     "path": "install.cmd",
@@ -690,8 +810,13 @@
     "sha256": "cf31f16f5715c4acc9347f9b519d87075b9cb2933613e70a47d4766d2ffeec2b"
   },
   {
+    "path": "tests/test_creative_toolkit.py",
+    "bytes": 7685,
+    "sha256": "04b9b443f0c3669bf20c9ff50f29f4694d4bc83eed93fc70211e6c0a3a421698"
+  },
+  {
     "path": "tests/test_upgrade_tools.py",
-    "bytes": 14515,
-    "sha256": "45509fb902418657f7efee245bf0a65b3b2335270966233f810f3aa33285d810"
+    "bytes": 14579,
+    "sha256": "4ba3ec187a3631edc70419b3d383b5cffeb91aa9f08a5220563fec73e16ad5cb"
   }
 ]
