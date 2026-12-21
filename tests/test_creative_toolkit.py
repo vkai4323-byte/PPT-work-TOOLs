@@ -79,6 +79,16 @@ class CreativeToolkitTests(unittest.TestCase):
         source.write_text(json.dumps(card), encoding="utf-8")
         self.cli(tool, "--bank-dir", private, *params, code=1)
 
+    def test_sequence_and_soft_words(self):
+        path = self.base / "sample.md"
+        def check(text):
+            path.write_text(text, encoding="utf-8")
+            return self.cli("hygiene_lint.py", path, "--json")["total_warns"]
+        pair = "先走，再看\n先听别说\n"
+        self.assertEqual(check(pair + "```\n先看不问\n```"), 0)
+        self.assertEqual(check(pair + "先看不问"), 1)
+        self.assertEqual(check("加码 加料 蓄力 入列 诚意满满"), 5)
+
     def test_lint_advice_strict_mode_and_forbidden_copy(self):
         path = self.base / "稿件.md"
         tool = "hygiene_lint.py"

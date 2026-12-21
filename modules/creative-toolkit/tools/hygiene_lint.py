@@ -31,6 +31,7 @@ AI_CLICHES = [
 
 # 高频悬浮套话 (WARN；--strict 升为 ERROR)
 SOFT_CLICHES = [
+    "加码", "加料", "蓄力", "入列", "诚意满满",
     "引爆", "拉满", "赋能", "抓手", "闭环", "破圈层", "非国内自嗨",
     "大头部", "圈层破壁", "声量破圈", "层层引爆",
 ]
@@ -301,6 +302,8 @@ def lint_file(
     def add_issue(level: str, line_no: int, message: str) -> None:
         issues.append({"level": level, "line": line_no, "message": message})
 
+    repeated_lines = []
+    sequence = re.compile(r"先[一-鿿]{1,6}[，,、\s]*(?:再|不|别)")
     markdown = path.suffix.lower() == ".md"
     in_code_block = False
     for idx, line in enumerate(lines, start=1):
@@ -323,6 +326,9 @@ def lint_file(
         if markdown and (stripped.startswith("<!--") or stripped.startswith("- **❌") or stripped.startswith("| `")):
             skip_stats["marker"] += 1
             continue
+
+        if sequence.search(line):
+            repeated_lines.append(idx)
 
         for kw in AI_CLICHES:
             if kw in line:
@@ -351,6 +357,9 @@ def lint_file(
 
         if strict and check_cjk_spacing(line):
             add_issue("INFO", idx, f"疑似缺少中西文/数字空格: {stripped[:70]}")
+
+    if len(repeated_lines) >= 3:
+        add_issue("WARN", repeated_lines[0], f"有 {len(repeated_lines)} 行重复使用先…再/不/别，请结合语境复核备选句式")
 
     if is_html:
         is_deck = ("1280px" not in text) and (("<section" in text.lower()) or ("1920px" in text) or ("data-ppt-id" in text))

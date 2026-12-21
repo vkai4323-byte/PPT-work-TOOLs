@@ -72,7 +72,7 @@
   {
     "path": "tools/creative-toolkit.manifest.json",
     "bytes": 3442,
-    "sha256": "ac606514c26c126a98f2d98899978ab6fffee2140936d40daebdaeb357f9c954"
+    "sha256": "d39b6042cf6ccfdfb42820d7e3578dcbff350b16a4e6a6ff8d41dde2571e0de2"
   },
   {
     "path": "tools/deck-dialect-parity.mjs",
@@ -246,28 +246,28 @@
   },
   {
     "path": "modules/creative-toolkit/ENTRY.md",
-    "bytes": 9357,
-    "sha256": "9278ef84a386083f6de8f880dd6c8c83b7259aae938d2695f011590a117f87bb"
+    "bytes": 11880,
+    "sha256": "495af471dc02ddfe659c8a85d81a5e8cc3bb08a407b7cf0533cb3c07046a6277"
   },
   {
     "path": "modules/creative-toolkit/playbooks/L0-research-and-intel.md",
-    "bytes": 5856,
-    "sha256": "d6fc7ce4b8117fd44fe3ee1d270d7e3801d3f9230961737297c3486db611fcdd"
+    "bytes": 9220,
+    "sha256": "327ab9d8c52ed1be4a6a678edcd19e9bc80b0b65fce94e0d1fabc038b419e66b"
   },
   {
     "path": "modules/creative-toolkit/playbooks/L1-hygiene-and-facts.md",
-    "bytes": 4578,
-    "sha256": "c8e78583562487c24d4444069c3a05d66c485c534a6f389588bdbd63f35f47a3"
+    "bytes": 5067,
+    "sha256": "33ad1ca3e3f4efc12b110b15ca5bbe438e4a7c32d38536d35e749fadfeeb9b02"
   },
   {
     "path": "modules/creative-toolkit/playbooks/L2-pitch-stress-test.md",
-    "bytes": 5008,
-    "sha256": "c0686bc9f274c7d5f32df64ded2e47b5713aa31f04b8e4ad95886e7f7646f788"
+    "bytes": 7409,
+    "sha256": "4fd65943f54bbdc82782eef5a831f7bfc9c845ef0944fcf9da9744d037ca8d32"
   },
   {
     "path": "modules/creative-toolkit/playbooks/L3-project-capsule-template.md",
-    "bytes": 1611,
-    "sha256": "ff535c10b7411a2e9244ce824fb7d5516c5a7d88f7313316c18351e1dc8a86b3"
+    "bytes": 1824,
+    "sha256": "b6dc3d0375541fa986e8d06c8a464c55d7ee0c07671dee8b03df3dd0773fd509"
   },
   {
     "path": "modules/creative-toolkit/studio-launcher.html",
@@ -341,8 +341,8 @@
   },
   {
     "path": "modules/creative-toolkit/tools/hygiene_lint.py",
-    "bytes": 23494,
-    "sha256": "0e41dc433da7604c5c641bc7f26568a462a3e45967a60627f919ed4000164176"
+    "bytes": 23914,
+    "sha256": "c80bb22b2a41b0e0501efc6143b8fcaccd56110e2088b723ae7eab52570de52f"
   },
   {
     "path": "modules/creative-toolkit/tools/render_board.py",
@@ -811,8 +811,8 @@
   },
   {
     "path": "tests/test_creative_toolkit.py",
-    "bytes": 7685,
-    "sha256": "04b9b443f0c3669bf20c9ff50f29f4694d4bc83eed93fc70211e6c0a3a421698"
+    "bytes": 8178,
+    "sha256": "b5e95f31bb87efcf5abd8593f8033e6ca49efb3bd758f34dc45d5d5cff072490"
   },
   {
     "path": "tests/test_upgrade_tools.py",

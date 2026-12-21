@@ -3,23 +3,23 @@
   "files": [
     {
       "path": "ENTRY.md",
-      "sha256": "9278ef84a386083f6de8f880dd6c8c83b7259aae938d2695f011590a117f87bb"
+      "sha256": "495af471dc02ddfe659c8a85d81a5e8cc3bb08a407b7cf0533cb3c07046a6277"
     },
     {
       "path": "playbooks/L0-research-and-intel.md",
-      "sha256": "d6fc7ce4b8117fd44fe3ee1d270d7e3801d3f9230961737297c3486db611fcdd"
+      "sha256": "327ab9d8c52ed1be4a6a678edcd19e9bc80b0b65fce94e0d1fabc038b419e66b"
     },
     {
       "path": "playbooks/L1-hygiene-and-facts.md",
-      "sha256": "c8e78583562487c24d4444069c3a05d66c485c534a6f389588bdbd63f35f47a3"
+      "sha256": "33ad1ca3e3f4efc12b110b15ca5bbe438e4a7c32d38536d35e749fadfeeb9b02"
     },
     {
       "path": "playbooks/L2-pitch-stress-test.md",
-      "sha256": "c0686bc9f274c7d5f32df64ded2e47b5713aa31f04b8e4ad95886e7f7646f788"
+      "sha256": "4fd65943f54bbdc82782eef5a831f7bfc9c845ef0944fcf9da9744d037ca8d32"
     },
     {
       "path": "playbooks/L3-project-capsule-template.md",
-      "sha256": "ff535c10b7411a2e9244ce824fb7d5516c5a7d88f7313316c18351e1dc8a86b3"
+      "sha256": "b6dc3d0375541fa986e8d06c8a464c55d7ee0c07671dee8b03df3dd0773fd509"
     },
     {
       "path": "studio-launcher.html",
@@ -27,7 +27,7 @@
     },
     {
       "path": "tools/hygiene_lint.py",
-      "sha256": "0e41dc433da7604c5c641bc7f26568a462a3e45967a60627f919ed4000164176"
+      "sha256": "c80bb22b2a41b0e0501efc6143b8fcaccd56110e2088b723ae7eab52570de52f"
     },
     {
       "path": "tools/render_board.py",
